@@ -1,13 +1,35 @@
 # Sponsorship Lead Tracker
-## A tool to log, store, and track club sponsorships
+## A tool to log, and track club sponsorships
 
 **What will the application do**
 
-This application will be able to track sponsorship leads and contacts via sponsorship profiles, status tracking and interacting logs. Each sponsor will be able to be labeled in stages, where you can see the outreach progress and filter by stages. It will help remind the user about next-steps, follow ups and deliverables. You will also be able to store key information and documents pertaining to the sponsorship such as the MOU or invoice. 
+This application will be able to track sponsorship leads via sponsorship profiles, status tracking, interaction logs and analytics and storing key data. 
+
+Each profile will include a:
+
+- Name 
+- Company
+- Position
+- Industry
+- Event(s) interested in
+- Requests
+- Notes
+- Sponsorship Tier
+
+Each sponsor will be labeled in stages a:
+ 
+- Reached out
+- In Conversation
+- Proposal
+- Accepted
+
+You will be able see the outreach progress and filter by stages. At each stage of outreach there will be notes. There will also be a feature to help remind the user about next-steps, follow ups and deliverables. The app will also allow you to store key information and documents pertaining to the sponsorship such as the MOU or invoice. 
+
+The app will also include reporting & analytics in a GUI available and easy to see by third-party users such as the marketing team, data team and other teams interested in only key information. The app will also include a place to store email templates. 
 
 **Who will Use it**
 
-This application will be used by event planners, partnerships directors/managers and the rest of the event team to view sponsorships. 
+This application will be used by event planners, partnerships directors/managers and the rest of the event team. 
 
 **Why is this project of interest to me?**
 
