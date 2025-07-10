@@ -13,3 +13,7 @@ This application will be used by event planners, partnerships directors/managers
 
 I am currently seeking event and club sponsorships and having a hard time tracking information. A lot of the tools we use exist in multiple locations, and I would like to be able to have it all in one easy place to view and track. 
 
+## User Stories
+
+- As a user, I want to be able to add a company to my sponsorship lead tracker.
+- As a user, I want to be able to view a list of sponsors we are in contact with.
