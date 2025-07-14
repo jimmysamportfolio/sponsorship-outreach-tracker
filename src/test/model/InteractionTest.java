@@ -28,21 +28,21 @@ public class InteractionTest {
         assertEquals("13/05/2024", testInteraction.getDate());
         assertEquals("Successful meeting.", testInteraction.getNotes());
         assertEquals("meeting", testInteraction.getType());
-        assertEquals(true, testInteraction.IsImportant());
+        assertEquals(true, testInteraction.isImportant());
         assertEquals(sponsor, testInteraction.getSponsor());
     }
 
     @Test
     public void testToggleImportance() {
         testInteraction.toggleImportance();
-        assertFalse(testInteraction.IsImportant());
+        assertFalse(testInteraction.isImportant());
     }
 
     @Test
     public void testToggleImportanceTwice() {
         testInteraction.toggleImportance();
         testInteraction.toggleImportance();
-        assertTrue(testInteraction.IsImportant());
+        assertTrue(testInteraction.isImportant());
     }
 
     @Test
