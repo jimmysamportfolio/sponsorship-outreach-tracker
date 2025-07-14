@@ -1,7 +1,5 @@
 package model;
 
-import model.Sponsor;
-
 // Represents an interaction with a sponsor lead 
 public class Interaction {
     private int id;
