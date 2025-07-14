@@ -27,9 +27,11 @@ public class DeliverableTest {
 
     @Test
     public void testConstructor() {
+        Double dub = 2026.0413;
         assertEquals(1, testDeliverable.getId());
         assertEquals("Create an MOU", testDeliverable.getDescription());
         assertEquals("13/04/2026", testDeliverable.getDueDate());
+        assertEquals(dub, testDeliverable.getDueDateAsDouble(), 000001);
         assertEquals("13/03/2026", testDeliverable.getDateCreated());
         assertEquals(interaction, testDeliverable.getAssociatedInteraction());
         assertEquals(false, testDeliverable.isComplete());
@@ -51,9 +53,5 @@ public class DeliverableTest {
         assertFalse(testDeliverable.isComplete());
     }
 
-    @Test
-    public void testDueDateToDouble() {
-        assertEquals(2026.0413, testDeliverable.dueDateToDouble(), 000001);
-    }
 
 }
