@@ -22,6 +22,11 @@ public class Deliverable {
 
     // effects: returns dueDate as a double in the form YYYY.MM.DD
     public Double dueDateToDouble() {
+        Double year = Double.parseDouble(dueDate.substring(6, 9));
+        Double month = Double.parseDouble(dueDate.substring(3, 4));
+        Double day = Double.parseDouble(dueDate.substring(0, 1));
+        Double date = year + month + day;
+        return date;
     }
 
     // modifies: this
