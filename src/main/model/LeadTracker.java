@@ -2,7 +2,6 @@ package model;
 
 import java.util.List;
 import java.util.ArrayList;
-import 
 
 // represents the model for the lead tracker that holds a list of sponsors
 public class LeadTracker {
@@ -31,13 +30,13 @@ public class LeadTracker {
     @Override
     public String toString() {
         if (leads.isEmpty()) {
-            return "No  leads.";
+            return "No Leads.";
         }
-        String output = "Leads:\n"
+        String output = "Leads:\n";
         for (int i = 0; i < leads.size(); i++) {
-            output += (i+1) + ". " + leads.get(i) + "\n";
+            output += (i + 1) + ". " + leads.get(i).getCompany() + "\n";
         }
 
-        return output.toString();
+        return output;
     }
 }
