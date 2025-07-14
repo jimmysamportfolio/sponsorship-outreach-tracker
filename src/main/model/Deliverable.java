@@ -66,9 +66,10 @@ public class Deliverable implements Comparable<Deliverable> {
         return id;
     }
 
+    // commented out since unsure if allowed to employ this 
     // effects: overrides default compareTo feature, so that the java sort feature sorts by dueDateAsDouble
-    @Override
-    public int compareTo(Deliverable second) {
-        return dueDateAsDouble.compareTo(second.dueDateAsDouble);
-    }
+    // @Override
+    // public int compareTo(Deliverable second) {
+    //    return dueDateAsDouble.compareTo(second.dueDateAsDouble);
+    //}
 }

@@ -55,11 +55,16 @@ public class Sponsor {
         deliverables.add(deliverable);
     }
 
+    // Commented out because unsure if allowed to use sorted method
     // effects: returns sponsor deliverables in order of closest due date
-    public List<Deliverable> getDeliverablesByDueDate() {
-        List<Deliverable> sorted = new ArrayList<>(deliverables);
-        Collections.sort(sorted);
-        return sorted;
+    // public List<Deliverable> getDeliverablesByDueDate() {
+    //    List<Deliverable> sorted = new ArrayList<>(deliverables);
+    //    Collections.sort(sorted);
+    //    return sorted;
+    // }
+
+    public List<Deliverable> getDeliverables() {
+        return deliverables;
     }
 
     public List<Interaction> getInteractions() {
