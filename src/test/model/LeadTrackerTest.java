@@ -37,15 +37,14 @@ public class LeadTrackerTest {
         assertEquals(testLeads.getLeads().get(0), sponsor);
     }
 
-    @Test 
+    @Test
     public void testAddMultipleLeads() {
         testLeads.addLead(sponsor);
         assertEquals(testLeads.getLeads().size(), 1);
         assertEquals(testLeads.getLeads().get(0), sponsor);
 
-        
         Sponsor sponsor2 = new Sponsor(4, "John Grey", "Google", "Talent Director",
-        "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
+                "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
 
         testLeads.addLead(sponsor2);
         assertEquals(testLeads.getLeads().size(), 2);
@@ -62,14 +61,14 @@ public class LeadTrackerTest {
 
         testLeads.removeLead(sponsor);
         assertEquals(testLeads.getLeads().size(), 0);
-        
+
     }
 
-    @Test 
+    @Test
     public void testRemoveNonExistentLead() {
         testLeads.addLead(sponsor);
         Sponsor sponsor2 = new Sponsor(4, "John Grey", "Google", "Talent Director",
-        "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
+                "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
         testLeads.removeLead(sponsor2);
         assertEquals(testLeads.getLeads().size(), 1);
         assertEquals(testLeads.getLeads().get(0), sponsor);
@@ -85,7 +84,7 @@ public class LeadTrackerTest {
 
         testLeads.addLead(sponsor);
         Sponsor sponsor2 = new Sponsor(4, "John Grey", "Google", "Talent Director",
-        "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
+                "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
         testLeads.addLead(sponsor2);
 
         String output = testLeads.toString();

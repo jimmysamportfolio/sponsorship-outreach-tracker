@@ -1,7 +1,7 @@
 package model;
 
 // Represents an action item/deliverable with the associated interaction that created it: 
-public class Deliverable implements Comparable<Deliverable> {
+public class Deliverable {
     private int id;
     private String description;
     private String dueDate;
