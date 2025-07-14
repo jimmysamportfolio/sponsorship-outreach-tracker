@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 // represents the model for the lead tracker that holds a list of sponsors
 public class LeadTracker {
-    private List<String> leads;
+    private List<Sponsor> leads;
 
     // effects constructs a LeadTracker with initial field values
     public LeadTracker() {
