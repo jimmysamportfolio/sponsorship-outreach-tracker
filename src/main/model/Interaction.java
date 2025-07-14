@@ -47,7 +47,11 @@ public class Interaction {
 
     }
 
-    public boolean getIsImportant() {
+    public boolean IsImportant() {
+
+    }
+
+    public Sponsor getSponsor() {
 
     }
 }
