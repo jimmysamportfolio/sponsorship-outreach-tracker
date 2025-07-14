@@ -42,4 +42,9 @@ public class DeliverableTest {
         assertFalse(testDeliverable.isComplete());
     }
 
+    @Test
+    public void testDueDateToDouble() {
+        assertEquals(2026.0413, testDeliverable.dueDateToDouble());
+    }
+
 }
