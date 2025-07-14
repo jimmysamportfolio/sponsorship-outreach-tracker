@@ -76,7 +76,7 @@ public class TestSponsor {
         assertEquals(1, testSponsor.getDeliverablesByDueDate().size());
         assertEquals(deliverable, testSponsor.getDeliverablesByDueDate().get(0));
 
-        Deliverable deliverable2 = new Deliverable("Create an MOU", "13/04/2027", "13/03/2023", interaction);
+        Deliverable deliverable2 = new Deliverable(2, "Create an MOU", "13/04/2027", "13/03/2023", interaction);
         testSponsor.addDeliverable(deliverable2);
         assertEquals(2, testSponsor.getDeliverablesByDueDate().size());
         assertEquals(deliverable, testSponsor.getDeliverablesByDueDate().get(0));
@@ -86,7 +86,7 @@ public class TestSponsor {
     // the second added has the closer due date
     @Test
     public void testAddTwoDeliverablesSecondCloser() {
-        Deliverable deliverable2 = new Deliverable("Create an MOU", "13/04/2027", "13/03/2023", interaction);
+        Deliverable deliverable2 = new Deliverable(2, "Create an MOU", "13/04/2027", "13/03/2023", interaction);
         testSponsor.addDeliverable(deliverable2);
         assertEquals(1, testSponsor.getDeliverablesByDueDate().size());
         assertEquals(deliverable2, testSponsor.getDeliverablesByDueDate().get(0));
