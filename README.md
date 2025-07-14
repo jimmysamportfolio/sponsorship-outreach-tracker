@@ -42,7 +42,12 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - As a user, I want to be able to view a list of sponsors we are in contact with.
 - As a user, I want to be able to view how much money was raised, who raised it and which companies contributed.
 - As a user, I want to add information about each interaction to keep a history of our conversation for everyone on my team to see. 
+
 - As a user, I want to be able to update information regarding a sponsor
 - As a user, I want to add a new sponsorship lead to my tracker
 - As a user, I want to delete a sponsor from my tracker
 - As a user, I want to easily view information regarding a sponsor
+
+- As a user, I want to add a new interaction to a sponsor
+- As a user, I want to flag an interaction as important or unimportant
+- As a user, I want to filter by recent and important interactions
