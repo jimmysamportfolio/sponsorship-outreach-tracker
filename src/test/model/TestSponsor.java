@@ -5,6 +5,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class TestSponsor {
@@ -20,7 +21,7 @@ public class TestSponsor {
         user = new User(1, "Jimmy", "Partnerships Director");
         testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes", "joe@exampleemail.com", user);
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor);
-        deliverable = new Deliverable("Create an MOU", "13/04/2026", "13/03/2026", interaction);
+        deliverable = new Deliverable(1, "Create an MOU", "13/04/2026", "13/03/2026", interaction);
     }
 
     @Test
@@ -31,8 +32,11 @@ public class TestSponsor {
         assertEquals("Talent Director", testSponsor.getPosition());
         assertEquals("Technology", testSponsor.getIndustry());
         assertEquals(interestedEvents, testSponsor.getInterestedEvents());
-        assertEquals(interactions, testSponsor.getInteractions());
-        assertEquals(deliverables, testSponsor.getDeliverables());
+
+        List<Interaction> emptyInteractionsList = new ArrayList<Interaction>();
+        List <Deliverable> emptyDeliverablesList = new ArrayList<Deliverable>();
+        assertEquals(emptyInteractionsList, testSponsor.getInteractions());
+        assertEquals(emptyDeliverablesList, testSponsor.getDeliverables());
         assertEquals(user, testSponsor.getUser());
         
     }
