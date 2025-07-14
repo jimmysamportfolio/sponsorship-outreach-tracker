@@ -19,7 +19,7 @@ public class TestSponsor {
     public void runBefore() {
         interestedEvents = new ArrayList<Event>();
         user = new User(1, "Jimmy", "Partnerships Director");
-        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes", "joe@exampleemail.com", user);
+        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor);
         deliverable = new Deliverable(1, "Create an MOU", "13/04/2026", "13/03/2026", interaction);
     }
@@ -38,6 +38,8 @@ public class TestSponsor {
         assertEquals(emptyInteractionsList, testSponsor.getInteractions());
         assertEquals(emptyDeliverablesList, testSponsor.getDeliverablesByDueDate());
         assertEquals(user, testSponsor.getPointOfContact());
+        assertEquals("notes...", testSponsor.getNotes());
+        assertEquals("joe@exampleemail.com", testSponsor.getContact());
         
     }
 
