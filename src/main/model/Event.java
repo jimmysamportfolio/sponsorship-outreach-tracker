@@ -15,9 +15,9 @@ public class Event {
     private int amtAllocated;
     
     // required: status should be one of "Completed", "Soon" or "Next"
+    // date should be in format DD/MM/YYYY
     // effects: initializes fields to initial values,
     // AND sets amtAllocated to 0 & sponsors empty
-    // given sponsors should be the company name
     public Event(String name, String date, String status, int budget) {
         this.name = name;
         this.date = date;
