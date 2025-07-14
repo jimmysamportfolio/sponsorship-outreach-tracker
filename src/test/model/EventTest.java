@@ -12,14 +12,14 @@ public class EventTest {
 
     @Before
     public void runBefore() {
-        testEvent = new Event("KickStart", "November 19th, 2025", "Soon", 10000);
+        testEvent = new Event("KickStart", "19/04/2025", "Soon", 10000);
         eventSponsors = testEvent.getSponsors();
     }
 
     @Test
     public void testConstructor() {
         assertEquals("KickStart", testEvent.getName());
-        assertEquals("November 19th, 2025", testEvent.getDate());
+        assertEquals("19/04/2025", testEvent.getDate());
         assertEquals("Soon", testEvent.getStatus());
         assertEquals(10000, testEvent.getBudget());
         assertEquals(0, testEvent.getAmtAllocated());
