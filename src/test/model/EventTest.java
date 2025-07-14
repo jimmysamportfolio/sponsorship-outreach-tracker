@@ -10,7 +10,7 @@ import java.util.List;
 
 import model.Event;
 
-public class TestEvent {
+public class EventTest {
     private Event testEvent;
     private List<String> eventSponsors;
 
