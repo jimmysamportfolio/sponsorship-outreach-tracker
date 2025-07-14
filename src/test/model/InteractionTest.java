@@ -66,4 +66,27 @@ public class InteractionTest {
         assertEquals(testInteraction.getNotes(), "hey");
     }
 
+    @Test
+    public void testToStringYes() {
+        String output = testInteraction.toString();
+        assertTrue(output.contains("Interaction id: 1"));
+        assertTrue(output.contains("Type: meeting"));
+        assertTrue(output.contains("Date: 13/05/2024"));
+        assertTrue(output.contains("Notes: Successful meeting."));
+        assertTrue(output.contains("Important: Yes"));
+        assertTrue(output.contains("Sponsor: John Grey"));
+    }
+
+    @Test
+    public void testToStringNo() {
+        testInteraction.toggleImportance();
+        String output = testInteraction.toString();
+        assertTrue(output.contains("Interaction id: 1"));
+        assertTrue(output.contains("Type: meeting"));
+        assertTrue(output.contains("Date: 13/05/2024"));
+        assertTrue(output.contains("Notes: Successful meeting."));
+        assertTrue(output.contains("Important: No"));
+        assertTrue(output.contains("Sponsor: John Grey"));
+    }
+
 }
