@@ -44,4 +44,26 @@ public class InteractionTest {
         assertTrue(testInteraction.IsImportant());
     }
 
+    @Test
+    public void testSetType() {
+        assertEquals("meeting", testInteraction.getType());
+        testInteraction.setType("email");
+        assertEquals("email", testInteraction.getType());
+    }
+
+    @Test
+    public void testSameSetType() {
+        assertEquals("meeting", testInteraction.getType());
+        testInteraction.setType("meeting");
+        assertEquals("meeting", testInteraction.getType());
+    }
+
+    @Test
+    public void testSetNotesFiveHundredChars() {
+        assertEquals("notes", testInteraction.getNotes());
+        testInteraction.setNotes("hey");
+        assertEquals(testInteraction.getNotes(), "hey");
+    }
+    
+
 }
