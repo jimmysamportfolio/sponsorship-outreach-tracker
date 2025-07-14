@@ -39,7 +39,7 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 
 ## User Stories
 
-- As a user, I want to be able to add a lead to my sponsorship lead tracker.
+- As a user, I want to be able to add leads to my sponsorship lead tracker.
 - As a user, I want to delete a sponsor from my tracker
 - As a user, I want to be able to view a list of sponsor leads we are in contact with.
 
