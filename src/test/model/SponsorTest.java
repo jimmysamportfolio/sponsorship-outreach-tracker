@@ -102,5 +102,20 @@ public class SponsorTest {
         
     //}
 
-    
+    @Test
+    public void testToStringContainsFields() {
+        String output = testSponsor.toString();
+
+        assertTrue(output.contains("Sponsor id: 3"));
+        assertTrue(output.contains("Name: John Grey"));
+        assertTrue(output.contains("Company: Google"));
+        assertTrue(output.contains("Position: Talent Director"));
+        assertTrue(output.contains("Industry: Technology"));
+        assertTrue(output.contains("Contact: joe@exampleemail.com"));
+        assertTrue(output.contains("Notes: notes..."));
+        assertTrue(output.contains("Events Interested In:"));
+        assertTrue(output.contains("Interactions:"));
+        assertTrue(output.contains("Deliverables:"));
+        assertTrue(output.contains("Point of Contact: Jimmy"));
+    }
 }
