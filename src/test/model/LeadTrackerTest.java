@@ -77,7 +77,7 @@ public class LeadTrackerTest {
 
     @Test
     public void testToStringWithNoLeads() {
-        assertEquals("No sponsorship leads.", testLeads.toString());
+        assertEquals("No Leads.", testLeads.toString());
     }
 
     @Test
