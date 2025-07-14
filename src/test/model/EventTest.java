@@ -6,8 +6,6 @@ import org.junit.Test;
 
 import java.util.List;
 
-import model.Event;
-
 public class EventTest {
     private Event testEvent;
     private List<String> eventSponsors;
