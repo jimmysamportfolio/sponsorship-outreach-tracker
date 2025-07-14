@@ -20,7 +20,7 @@ public class Deliverable {
         isComplete = false;
     }
 
-    // effects: returns dueDate as a double in the form YYYY.MM.DD
+    // effects: returns dueDate as a double in the form YYYY.MMDD
     public Double dueDateToDouble() {
         Double year = Double.parseDouble(dueDate.substring(6, 9));
         Double month = Double.parseDouble(dueDate.substring(3, 4));
