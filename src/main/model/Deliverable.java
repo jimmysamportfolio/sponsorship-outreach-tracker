@@ -1,6 +1,6 @@
 package model;
 
-// Represents an action item: 
+// Represents an action item/deliverable: 
 public class Deliverable {
     private String description;
     private String dueDate;
