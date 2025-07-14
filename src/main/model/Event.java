@@ -9,18 +9,15 @@ import java.util.ArrayList;
 public class Event {
     private String name; 
     private String date;
+    private String status;
     private List<String> sponsors;
     private int Budget;
     private int amtAllocated;
-    private String status;
     
-    
-    // effects: initializes fields to initial values, setting amtAllocated to 0 & rest to given inputs
+    // effects: initializes fields to initial values,
+    // AND sets amtAllocated to 0 & sponsors empty
     // given sponsors should be the company name
     public Event() {
-    }
-
-    public List<String> getSponsors() {
 
     }
 
@@ -30,9 +27,9 @@ public class Event {
 
     }
 
-    // requires: getTargetBudget() - getAmtAllocated() >= amount
+    // requires: getBudget() - getAmtAllocated() >= amount
     // modifies: this
-    // effects: allocates money to the event object, cannot add more than the 
+    // effects: allocates money to the event object, cannot add up to more than the budget
     public void allocateFunding() {
 
     }
@@ -61,6 +58,10 @@ public class Event {
     }
 
     public String getStatus() {
-        
+
+    }
+
+    public List<String> getSponsors() {
+
     }
 }
