@@ -13,18 +13,28 @@ public class DeliverableTest {
     public void runBefore() {
         sponsor = new Sponsor();
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsor);
-        testDeliverable = new Deliverable("Create an MOU", "13/04/2026", "13/03/2026", interaction);
+        testDeliverable = new Deliverable(1, "Create an MOU", "13/04/2026", "13/03/2026", interaction);
     }
 
     @Test
-    public void toggleIsComplete() {
+    public void testConstructor() {
+        assertEquals(1, testDeliverable.getId());
+        assertEquals("Create an MOU", testDeliverable.getDescription());
+        assertEquals("13/04/2026", testDeliverable.getDueDate());
+        assertEquals("13/03/2026", testDeliverable.getDateCreated());
+        assertEquals(interaction, testDeliverable.getAssociatedInteraction());
+        assertEquals(false, testDeliverable.isComplete());
+    }
+
+    @Test
+    public void testToggleIsComplete() {
         assertFalse(testDeliverable.isComplete());
         testDeliverable.toggleIsComplete();
         assertTrue(testDeliverable.isComplete());
     }
 
     @Test
-    public void toggleIsCompleteTwice() {
+    public void testToggleIsCompleteTwice() {
         assertFalse(testDeliverable.isComplete());
         testDeliverable.toggleIsComplete();
         assertTrue(testDeliverable.isComplete());
