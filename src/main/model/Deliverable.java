@@ -1,16 +1,18 @@
 package model;
 
 // Represents an action item/deliverable with the associated interaction that created it: 
-public class Deliverable {
+public class Deliverable implements Comparable<Deliverable> {
     private int id;
     private String description;
     private String dueDate;
+    private Double dueDateAsDouble;
     private String dateCreated;
     private Interaction associatedInteraction;
     private boolean isComplete;
 
     // requires: description must be < 500 chars AND dates must be in form DD/MM/YYYY 
     // effects: constructs a deliverable with initial field values and automatically not complete
+    // dueDateAsDouble is represented in the form YYYY.MMDD
     public Deliverable(int id, String description, String dueDate, String dateCreated, Interaction associatedInteraction) {
         this.id = id;
         this.description = description;
@@ -18,15 +20,13 @@ public class Deliverable {
         this.dateCreated = dateCreated;
         this.associatedInteraction = associatedInteraction;
         isComplete = false;
-    }
 
-    // effects: returns dueDate as a double in the form YYYY.MMDD
-    public Double dueDateToDouble() {
         Double year = Double.parseDouble(dueDate.substring(6, 10));
         Double month = Double.parseDouble(dueDate.substring(3, 5)) * 0.01;
         Double day = Double.parseDouble(dueDate.substring(0, 2)) *0.0001;
-        Double date = year + month + day;
-        return date;
+        Double dueDateAsDouble = year + month + day;
+        this.dueDateAsDouble = dueDateAsDouble;
+        
     }
 
     // modifies: this
@@ -43,6 +43,10 @@ public class Deliverable {
         return dueDate;
     }
 
+    public Double getDueDateAsDouble() {
+        return dueDateAsDouble;
+    }
+
     public String getDateCreated() {
         return dateCreated;
     }
@@ -57,5 +61,10 @@ public class Deliverable {
 
     public int getId() {
         return id;
+    }
+
+    @Override
+    public int compareTo(Deliverable second) {
+        return dueDateAsDouble.compareTo(second.dueDateAsDouble);
     }
 }
