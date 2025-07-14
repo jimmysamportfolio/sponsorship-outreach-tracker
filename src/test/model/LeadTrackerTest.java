@@ -27,14 +27,14 @@ public class LeadTrackerTest {
     @Test
     public void testConstructor() {
         List<Sponsor> emptyLeads = new ArrayList<Sponsor>();
-        assertEquals(emptyLeads.getLeads(), testLeads);
+        assertEquals(testLeads.getLeads(), emptyLeads);
     }
 
     @Test
     public void testAddLead() {
         testLeads.addLead(sponsor);
         assertEquals(testLeads.getLeads().size(), 1);
-        assertEquals(testLeads.getLeads(), sponsor);
+        assertEquals(testLeads.getLeads().get(0), sponsor);
     }
 
     @Test 
@@ -82,11 +82,15 @@ public class LeadTrackerTest {
 
     @Test
     public void testToStringWithLeads() {
-        testLeads.addLead("Perplexity");
-        testLeads.addLead("Red Thread Club");
+
+        testLeads.addLead(sponsor);
+        Sponsor sponsor2 = new Sponsor(4, "John Grey", "Google", "Talent Director",
+        "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
+        testLeads.addLead(sponsor2);
 
         String output = testLeads.toString();
 
-        assertTrue(output.contains("1. Perplexity"));
-        assertTrue(output.contains("2. Red Thread Club"));
+        assertTrue(output.contains("1. Google"));
+        assertTrue(output.contains("2. Google"));
+    }
 }
