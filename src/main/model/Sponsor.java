@@ -109,7 +109,7 @@ public class Sponsor {
 
     @Override
     public String toString() {
-        return "Sponsor ID: " + id + "\n"
+        return "Sponsor id: " + id + "\n"
                 + "Name: " + name + "\n"
                 + "Company: " + company + "\n"
                 + "Position: " + position + "\n"

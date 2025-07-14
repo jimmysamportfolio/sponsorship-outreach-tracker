@@ -61,7 +61,7 @@ public class Interaction {
 
     @Override
     public String toString() {
-        return "Interaction ID: " + id + "\n"
+        return "Interaction id: " + id + "\n"
                 + "Type: " + type + "\n"
                 + "Date: " + date + "\n"
                 + "Notes: " + notes + "\n"
