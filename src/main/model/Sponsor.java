@@ -58,9 +58,9 @@ public class Sponsor {
     // Commented out because unsure if allowed to use sorted method
     // effects: returns sponsor deliverables in order of closest due date
     // public List<Deliverable> getDeliverablesByDueDate() {
-    //    List<Deliverable> sorted = new ArrayList<>(deliverables);
-    //    Collections.sort(sorted);
-    //    return sorted;
+    // List<Deliverable> sorted = new ArrayList<>(deliverables);
+    // Collections.sort(sorted);
+    // return sorted;
     // }
 
     public List<Deliverable> getDeliverables() {
@@ -105,5 +105,20 @@ public class Sponsor {
 
     public User getPointOfContact() {
         return pointOfContact;
+    }
+
+    @Override
+    public String toString() {
+        return "Sponsor ID: " + id + "\n"
+                + "Name: " + name + "\n"
+                + "Company: " + company + "\n"
+                + "Position: " + position + "\n"
+                + "Industry: " + industry + "\n"
+                + "Contact: " + contact + "\n"
+                + "Notes: " + notes + "\n"
+                + "Events Interested In: " + "\n"
+                + "Interactions: " + getInteractions() + " \n"
+                + "Deliverables: " + getDeliverables() + " \n"
+                + "Point of Contact: " + pointOfContact.getName();
     }
 }

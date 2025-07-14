@@ -51,11 +51,21 @@ public class Interaction {
         return date;
     }
 
-    public boolean IsImportant() {
+    public boolean isImportant() {
         return isImportant;
     }
 
     public Sponsor getSponsor() {
         return sponsor;
+    }
+
+    @Override
+    public String toString() {
+        return "Interaction ID: " + id + "\n"
+                + "Type: " + type + "\n"
+                + "Date: " + date + "\n"
+                + "Notes: " + notes + "\n"
+                + "Important: " + (isImportant ? "Yes" : "No") + "\n"
+                + "Sponsor: " + sponsor.getName();
     }
 }
