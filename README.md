@@ -49,12 +49,11 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - As a user, I want to delete a sponsor from my tracker
 - As a user, I want to easily view information regarding a sponsor
 
-- As a user, I want to add a new interaction to a sponsor
+- As a user, I want to add/update/view/delete interactions with a sponsor
 - As a user, I want to flag an interaction as important or unimportant
 - As a user, I want to filter by recent and important interactions
 
-- As a user, I want to add deliverables
-- As a user, I want to complete deliverable items
+- As a user, I want to add/update/view/delete deliverables
 - As a user, I want to view deliverables ranked by urgency
 
 - As a user, I want to search for sponsors by name, company, position, industry etc. in my tracker
