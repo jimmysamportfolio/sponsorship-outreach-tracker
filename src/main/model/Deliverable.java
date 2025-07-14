@@ -9,7 +9,7 @@ public class Deliverable {
     private boolean isComplete;
 
     // requires: description must be < 500 chars AND dates must be in form DD/MM/YYYY 
-    // effects: constructs a deliverable with initial field values
+    // effects: constructs a deliverable with initial field values and automatically not complete
     public Deliverable() {
         
     }
