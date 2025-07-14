@@ -46,4 +46,7 @@ public class Deliverable {
         return isComplete;
     }
 
+    public int getId() {
+        return id;
+    }
 }
