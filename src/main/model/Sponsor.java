@@ -22,7 +22,7 @@ public class Sponsor {
     //           notes and contact information < 250 chars 
     // effects: constructs a sponsor with an id, name, company name, position, industry, event(s) interested in, notes, contact information, interactions, deliverables and the POC 
     public Sponsor() {
-
+        
     }
 
 
@@ -41,14 +41,15 @@ public class Sponsor {
 
 
     // effects: returns sponsor deliverables in order of closest due date
-    public List<Deliverables> getDeliverablesByUrgency() {
+    //          if empty, returns null
+    public List<Deliverable> getDeliverablesByDueDate() {
 
     }
 
     // effects: returns interactions ordered by most recent
+    //          if empty, returns null
     public List<Interaction> getInteractions() {
 
     }
-
    
 }
