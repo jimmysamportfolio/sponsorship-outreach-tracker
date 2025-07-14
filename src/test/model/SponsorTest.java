@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TestSponsor {
+public class SponsorTest {
     private Sponsor testSponsor;
     private List<Event> interestedEvents;
     private User user;
