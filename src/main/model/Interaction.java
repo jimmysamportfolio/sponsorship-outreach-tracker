@@ -9,7 +9,7 @@ public class Interaction {
     private boolean isImportant;
     private Sponsor sponsor; 
 
-    // requires: notes must contain < 500 chars AND type must be one of: "meeting", "email", "message" or "in-person"
+    // requires: type must be one of: "meeting", "email", "message" or "in-person"
     // date must be in format DD/MM/YYYY
     // effects: constructs an interaction with the initial field values
     public Interaction(int id, String type, String notes, String date, boolean isImportant, Sponsor sponsor) {
@@ -31,7 +31,6 @@ public class Interaction {
         this.type = type;
     }
 
-    // requires: notes must contain < 500 chars
     public void setNotes(String notes) {
         this.notes = notes;
     }
