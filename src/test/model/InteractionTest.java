@@ -4,13 +4,20 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class InteractionTest {
     private Interaction testInteraction;
     private Sponsor sponsor;
+    private List<Event> interestedEvents;
+    private User user;
 
     @Before
     public void runBefore() {
-        sponsor = new Sponsor();
+        interestedEvents = new ArrayList<Event>();
+        user = new User(1, "Jimmy", "Partnerships Director");
+        sponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes", "joe@exampleemail.com", user);
         testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsor);
     }
 
