@@ -7,6 +7,7 @@ This application will be able to track sponsorship leads via sponsorship profile
 
 Each profile will include a:
 
+- id
 - Name 
 - Company
 - Position
