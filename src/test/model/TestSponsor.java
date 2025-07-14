@@ -10,8 +10,6 @@ import java.util.List;
 public class TestSponsor {
     private Sponsor testSponsor;
     private List<Event> interestedEvents;
-    private List<Interaction> interactions;
-    private List<Deliverable> deliverables;
     private User user;
     private Interaction interaction;
     private Deliverable deliverable;
@@ -19,10 +17,8 @@ public class TestSponsor {
     @Before
     public void runBefore() {
         interestedEvents = new ArrayList<Event>();
-        interactions = new ArrayList<Interaction>();
-        deliverables = new ArrayList<Deliverable>();
         user = new User(1, "Jimmy", "Partnerships Director");
-        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, interactions, deliverables "", "", user);
+        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes", "joe@exampleemail.com", user);
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor);
         deliverable = new Deliverable("Create an MOU", "13/04/2026", "13/03/2026", interaction);
     }
