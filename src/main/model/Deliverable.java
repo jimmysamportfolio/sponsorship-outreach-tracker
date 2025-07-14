@@ -20,6 +20,10 @@ public class Deliverable {
         isComplete = false;
     }
 
+    // effects: returns dueDate as a double in the form YYYY.MM.DD
+    public Double dueDateToDouble() {
+    }
+
     // modifies: this
     // effects: toggles complete field
     public void toggleIsComplete() {
