@@ -39,8 +39,8 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 
 ## User Stories
 
-- As a user, I want to be able to add a company to my sponsorship lead tracker.
-- As a user, I want to be able to view a list of sponsors we are in contact with.
+- As a user, I want to be able to add a lead to my sponsorship lead tracker.
+- As a user, I want to be able to view a list of sponsor leads we are in contact with.
 - As a user, I want to be able to view how much money was raised, who raised it and which companies contributed.
 - As a user, I want to add information about each interaction to keep a history of our conversation for everyone on my team to see. 
 
@@ -56,3 +56,5 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - As a user, I want to add deliverables
 - As a user, I want to complete deliverable items
 - As a user, I want to view deliverables ranked by urgency
+
+- As a user, I want to search for sponsors by name, company, position, industry etc. in my tracker
