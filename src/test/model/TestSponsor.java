@@ -36,8 +36,8 @@ public class TestSponsor {
         List<Interaction> emptyInteractionsList = new ArrayList<Interaction>();
         List <Deliverable> emptyDeliverablesList = new ArrayList<Deliverable>();
         assertEquals(emptyInteractionsList, testSponsor.getInteractions());
-        assertEquals(emptyDeliverablesList, testSponsor.getDeliverables());
-        assertEquals(user, testSponsor.getUser());
+        assertEquals(emptyDeliverablesList, testSponsor.getDeliverablesByDueDate());
+        assertEquals(user, testSponsor.getPointOfContact());
         
     }
 
