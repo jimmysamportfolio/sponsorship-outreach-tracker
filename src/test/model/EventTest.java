@@ -28,7 +28,7 @@ public class EventTest {
 
     @Test
     public void testAddOneSponsor() {
-        
+
         testEvent.addSponsor("Google");
         assertEquals(1, eventSponsors.size());
         assertTrue(eventSponsors.contains("Google"));
@@ -52,7 +52,6 @@ public class EventTest {
         assertEquals("Amazon", eventSponsors.get(1));
 
     }
-
 
     @Test
     public void testAllocateFunding() {
@@ -92,6 +91,5 @@ public class EventTest {
         testEvent.setStatus("Soon");
         assertEquals(testEvent.getStatus(), "Soon");
     }
-
 
 }

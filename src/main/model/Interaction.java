@@ -7,7 +7,7 @@ public class Interaction {
     private String notes;
     private String date;
     private boolean isImportant;
-    private Sponsor sponsor; 
+    private Sponsor sponsor;
 
     // requires: type must be one of: "meeting", "email", "message" or "in-person"
     // date must be in format DD/MM/YYYY
@@ -26,7 +26,7 @@ public class Interaction {
     public void toggleImportance() {
         isImportant = !isImportant;
     }
-    
+
     public void setType(String type) {
         this.type = type;
     }

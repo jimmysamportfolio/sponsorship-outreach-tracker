@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
 
-
 // Represents a sponsorship lead with an id name, company name, position, industry, event(s) 
 // interested in, notes, contact information, 
 // interaction log, deliverables and the POC 

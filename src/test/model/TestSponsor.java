@@ -14,12 +14,13 @@ public class TestSponsor {
     private User user;
     private Interaction interaction;
     private Deliverable deliverable;
-    
+
     @Before
     public void runBefore() {
         interestedEvents = new ArrayList<Event>();
         user = new User(1, "Jimmy", "Partnerships Director");
-        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
+        testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director",
+                "Technology", interestedEvents, "notes...", "joe@exampleemail.com", user);
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor);
         deliverable = new Deliverable(1, "Create an MOU", "13/04/2026", "13/03/2026", interaction);
     }
@@ -34,13 +35,13 @@ public class TestSponsor {
         assertEquals(interestedEvents, testSponsor.getInterestedEvents());
 
         List<Interaction> emptyInteractionsList = new ArrayList<Interaction>();
-        List <Deliverable> emptyDeliverablesList = new ArrayList<Deliverable>();
+        List<Deliverable> emptyDeliverablesList = new ArrayList<Deliverable>();
         assertEquals(emptyInteractionsList, testSponsor.getInteractions());
         assertEquals(emptyDeliverablesList, testSponsor.getDeliverablesByDueDate());
         assertEquals(user, testSponsor.getPointOfContact());
         assertEquals("notes...", testSponsor.getNotes());
         assertEquals("joe@exampleemail.com", testSponsor.getContact());
-        
+
     }
 
     @Test
@@ -56,12 +57,13 @@ public class TestSponsor {
         assertEquals(1, testSponsor.getInteractions().size());
         assertEquals(interaction, testSponsor.getInteractions().get(0));
 
-        Interaction interaction2 = new Interaction(2, "meeting", "Successful meeting.", "13/06/2025", true, testSponsor);
+        Interaction interaction2 = new Interaction(2, "meeting", "Successful meeting.", "13/06/2025", true,
+                testSponsor);
         testSponsor.addInteraction(interaction2);
         assertEquals(2, testSponsor.getInteractions().size());
         assertEquals(interaction, testSponsor.getInteractions().get(0));
         assertEquals(interaction2, testSponsor.getInteractions().get(1));
-        
+
     }
 
     @Test
@@ -71,7 +73,7 @@ public class TestSponsor {
         assertEquals(deliverable, testSponsor.getDeliverablesByDueDate().get(0));
     }
 
-    // the first added has the closer due date 
+    // the first added has the closer due date
     @Test
     public void testAddTwoDeliverablesFirstCloser() {
         testSponsor.addDeliverable(deliverable);

@@ -10,10 +10,13 @@ public class Deliverable implements Comparable<Deliverable> {
     private Interaction associatedInteraction;
     private boolean isComplete;
 
-    // requires: description must be < 500 chars AND dates must be in form DD/MM/YYYY 
-    // effects: constructs a deliverable with initial field values and automatically not complete
+    // requires: description must be < 500 chars AND dates must be in form
+    // DD/MM/YYYY
+    // effects: constructs a deliverable with initial field values and automatically
+    // not complete
     // dueDateAsDouble is represented in the form YYYY.MMDD
-    public Deliverable(int id, String description, String dueDate, String dateCreated, Interaction associatedInteraction) {
+    public Deliverable(int id, String description, String dueDate, String dateCreated,
+            Interaction associatedInteraction) {
         this.id = id;
         this.description = description;
         this.dueDate = dueDate;
@@ -23,10 +26,10 @@ public class Deliverable implements Comparable<Deliverable> {
 
         Double year = Double.parseDouble(dueDate.substring(6, 10));
         Double month = Double.parseDouble(dueDate.substring(3, 5)) * 0.01;
-        Double day = Double.parseDouble(dueDate.substring(0, 2)) *0.0001;
+        Double day = Double.parseDouble(dueDate.substring(0, 2)) * 0.0001;
         Double dueDateAsDouble = year + month + day;
         this.dueDateAsDouble = dueDateAsDouble;
-        
+
     }
 
     // modifies: this

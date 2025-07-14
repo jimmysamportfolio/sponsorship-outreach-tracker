@@ -17,7 +17,8 @@ public class InteractionTest {
     public void runBefore() {
         interestedEvents = new ArrayList<Event>();
         user = new User(1, "Jimmy", "Partnerships Director");
-        sponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents, "notes", "joe@exampleemail.com", user);
+        sponsor = new Sponsor(3, "John Grey", "Google", "Talent Director", "Technology", interestedEvents,
+                "notes", "joe@exampleemail.com", user);
         testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsor);
     }
 
@@ -28,13 +29,13 @@ public class InteractionTest {
         assertEquals("Successful meeting.", testInteraction.getNotes());
         assertEquals("meeting", testInteraction.getType());
         assertEquals(true, testInteraction.IsImportant());
-        assertEquals(sponsor, testInteraction.getSponsor());   
+        assertEquals(sponsor, testInteraction.getSponsor());
     }
 
     @Test
     public void testToggleImportance() {
         testInteraction.toggleImportance();
-        assertFalse(testInteraction.IsImportant());    
+        assertFalse(testInteraction.IsImportant());
     }
 
     @Test
@@ -64,6 +65,5 @@ public class InteractionTest {
         testInteraction.setNotes("hey");
         assertEquals(testInteraction.getNotes(), "hey");
     }
-    
 
 }
