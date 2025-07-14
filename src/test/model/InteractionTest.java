@@ -59,8 +59,8 @@ public class InteractionTest {
     }
 
     @Test
-    public void testSetNotesFiveHundredChars() {
-        assertEquals("notes", testInteraction.getNotes());
+    public void testSet() {
+        assertEquals("Successful meeting.", testInteraction.getNotes());
         testInteraction.setNotes("hey");
         assertEquals(testInteraction.getNotes(), "hey");
     }
