@@ -27,7 +27,7 @@ public class Event {
 
     }
 
-    // requires: getBudget() - getAmtAllocated() >= amount
+    // requires: getBudget() - getAmtAllocated() >= amount AND amount > 0
     // modifies: this
     // effects: allocates money to the event object, cannot add up to more than the budget
     public void allocateFunding() {
