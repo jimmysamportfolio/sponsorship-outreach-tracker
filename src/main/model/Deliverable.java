@@ -34,7 +34,7 @@ public class Deliverable {
         return dueDate;
     }
 
-    public String getDateCreate() {
+    public String getDateCreated() {
         return dateCreated;
     }
 
