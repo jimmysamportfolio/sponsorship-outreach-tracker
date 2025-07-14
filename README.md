@@ -12,16 +12,16 @@ Each profile will include a:
 - Position
 - Industry
 - Event(s) interested in
-- Requests
 - Notes
-- Sponsorship Tier
+- Contact
+- POC
 
-Each sponsor will be labeled in stages a:
+Each sponsor will be labeled in stages:
  
 - Reached out
 - In Conversation
-- Proposal
-- Accepted
+- Proposal - including dollar amount
+- Accepted - including dollar amount
 
 You will be able see the outreach progress and filter by stages. At each stage of outreach there will be notes. There will also be a feature to help remind the user about next-steps, follow ups and deliverables. The app will also allow you to store key information and documents pertaining to the sponsorship such as the MOU or invoice. 
 
@@ -39,3 +39,5 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 
 - As a user, I want to be able to add a company to my sponsorship lead tracker.
 - As a user, I want to be able to view a list of sponsors we are in contact with.
+- As a user, I want to be able to view how much money was raised, who raised it and which companies contributed.
+- As a user, I want to add information about each interaction to keep a history of our conversation for everyone on my team to see. 
