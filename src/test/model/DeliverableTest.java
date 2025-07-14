@@ -11,7 +11,7 @@ public class DeliverableTest {
     @Before
     public void runBefore() {
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsor);
-        testDeliverable = new Deliverable("Create an MOU", "13/04/2026", "13/03/2026", interaction, false)
+        testDeliverable = new Deliverable("Create an MOU", "13/04/2026", "13/03/2026", interaction)
     }
 
     @Test
