@@ -2,6 +2,7 @@ package model;
 
 // Represents an action item/deliverable with the associated interaction that created it: 
 public class Deliverable {
+    private int id;
     private String description;
     private String dueDate;
     private String dateCreated;
@@ -10,7 +11,8 @@ public class Deliverable {
 
     // requires: description must be < 500 chars AND dates must be in form DD/MM/YYYY 
     // effects: constructs a deliverable with initial field values and automatically not complete
-    public Deliverable(String description, String dueDate, String dateCreated, Interaction associatedInteraction) {
+    public Deliverable(int id, String description, String dueDate, String dateCreated, Interaction associatedInteraction) {
+        this.id = id;
         this.description = description;
         this.dueDate = dueDate;
         this.dateCreated = dateCreated;
