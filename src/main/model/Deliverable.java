@@ -10,34 +10,38 @@ public class Deliverable {
 
     // requires: description must be < 500 chars AND dates must be in form DD/MM/YYYY 
     // effects: constructs a deliverable with initial field values and automatically not complete
-    public Deliverable() {
-        
+    public Deliverable(String description, String dueDate, String dateCreated, Interaction associatedInteraction) {
+        this.description = description;
+        this.dueDate = dueDate;
+        this.dateCreated = dateCreated;
+        this.associatedInteraction = associatedInteraction;
+        isComplete = false;
     }
 
     // modifies: this
     // effects: toggles complete field
-    public toggleIsComplete() {
-        
+    public void toggleIsComplete() {
+        isComplete = !isComplete;
     }
 
     public String getDescription() {
-
+        return description;
     }
 
     public String getDueDate() {
-
+        return dueDate;
     }
 
     public String getDateCreate() {
-
+        return dateCreated;
     }
 
     public Interaction getAssociatedInteraction() {
-
+        return associatedInteraction;
     }
 
     public boolean isComplete() {
-
+        return isComplete;
     }
 
 }
