@@ -3,25 +3,26 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 
-// Represents an event that the organization is putting on, including the budget, amtAllocated, date, name & a list of the names of sponsor companies
+// Represents an event that the organization is putting on, including the budget, amtAllocated, date, 
+// name & a list of the names of sponsor companies
 // and status of the event
 public class Event {
     private String name; 
     private String date;
     private String status;
     private List<String> sponsors;
-    private int Budget;
+    private int budget;
     private int amtAllocated;
     
     // required: status should be one of "Completed", "Soon" or "Next"
     // effects: initializes fields to initial values,
     // AND sets amtAllocated to 0 & sponsors empty
     // given sponsors should be the company name
-    public Event(String name, String date, String status, int Budget) {
+    public Event(String name, String date, String status, int budget) {
         this.name = name;
         this.date = date;
         this.status = status;
-        this.Budget = Budget;
+        this.budget = budget;
         amtAllocated = 0;
         sponsors = new ArrayList<String>();
     }
@@ -47,7 +48,7 @@ public class Event {
     }
 
     public int getBudget() {
-        return Budget;
+        return budget;
     }
 
     public String getDate() {
