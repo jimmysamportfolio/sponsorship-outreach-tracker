@@ -46,3 +46,6 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - As a user, I want to add information about each interaction to keep a history of our conversation for everyone on my team to see. 
 - As a user, I want to be able to update information regarding a sponsor
 - As a user, I want to easily view information regarding a sponsor
+
+- As a user, I want to save my sponsorship lead tracker to file.
+- As a user, I want to load my sponsorship lead tracker from file. 
