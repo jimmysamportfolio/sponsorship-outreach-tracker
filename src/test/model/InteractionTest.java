@@ -36,4 +36,11 @@ public class InteractionTest {
         assertTrue(testInteraction.isImportant());
     }
 
+
+
+    @Test
+    public void testSetNotes() {
+        testInteraction.setNotes("Updated notes with more detail.");
+        assertEquals("Updated notes with more detail.", testInteraction.getNotes());
+    }
 }

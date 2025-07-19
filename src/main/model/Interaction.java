@@ -27,10 +27,6 @@ public class Interaction {
         isImportant = !isImportant;
     }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
     public void setNotes(String notes) {
         this.notes = notes;
     }
