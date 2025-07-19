@@ -59,13 +59,4 @@ public class Interaction {
         return sponsor;
     }
 
-    @Override
-    public String toString() {
-        return "Interaction id: " + id + "\n"
-                + "Type: " + type + "\n"
-                + "Date: " + date + "\n"
-                + "Notes: " + notes + "\n"
-                + "Important: " + (isImportant ? "Yes" : "No") + "\n"
-                + "Sponsor: " + sponsor.getName();
-    }
 }
