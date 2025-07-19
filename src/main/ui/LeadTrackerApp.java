@@ -4,10 +4,12 @@ import java.util.List;
 
 import model.Interaction;
 import model.Sponsor;
+import exceptions.InvalidInputException;
 
 
 import java.util.ArrayList;
 import java.util.Scanner;
+
 
 // represents the model for the lead tracker that holds a list of sponsors
 public class LeadTrackerApp {
@@ -31,14 +33,17 @@ public class LeadTrackerApp {
         input = new Scanner(System.in);
         
         while (keepGoing) {
-            displayMenu();
-            command = input.next();
-            command = command.toLowerCase();
+            try {
+                displayMenu();
+                command = input.next();
+                command = command.toLowerCase();
+                keepGoing = processCommand(command);
 
-            if (command.equals("q")) {
-                keepGoing = false;
-            } else {
-                processCommand(command);
+            } catch(InvalidInputException e) {
+                System.out.println("Invalid Input.");
+                displayMenu();
+                command = input.next();
+                command = command.toLowerCase();
             }
         }
         
@@ -52,19 +57,26 @@ public class LeadTrackerApp {
         System.out.println("\ta -> Add sponsor:");
         System.out.println("\ti -> Add interaction");
         System.out.println("\tv -> View sponsors: ");
+        System.out.println("\tq -> Quit Application:");
     }
     
-    // requires: command must be one of "a", "r", "i", "v", "e"
     // modifies: this
     // effects: processes user commands
-    private void processCommand(String command) {
+    private boolean processCommand(String command) throws InvalidInputException {
         if (command.equals("a")) {
             addSponsor();
+            return true;
         } else if (command.equals("i")) {
             addInteraction();
+            return true;
         } else if (command.equals("v")) {
             viewSponsorInformation();
-        } 
+            return true;
+        } else if (command.equals("q")) {
+            return false;
+        } else {
+            throw new InvalidInputException("User entered an invalid key.");
+        }
     }
 
     // modifies: this
@@ -82,7 +94,7 @@ public class LeadTrackerApp {
         System.out.println("Industry: ");
         String industry = input.next();
 
-        System.out.println("position");
+        System.out.println("Position: ");
         String position = input.next();
 
         System.out.println("Notes: ");
