@@ -46,3 +46,8 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - As a user, I want to be able to update the notes regarding an interaction
 - As a user, I want to easily view information regarding a sponsor
 - As a user, I want to be able to view the interactions I have had with a sponsor
+
+**Persistence**
+
+- As a user, I want to be able to save my lead tracker to file
+- As a user, I want to be able to be given the option to lead my lead tracker from file
