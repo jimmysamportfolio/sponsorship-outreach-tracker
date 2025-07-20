@@ -1,0 +1,40 @@
+{
+    "name": "Jimmy's Lead Tracker",
+    "sponsors": [
+      {
+        "id": 0,
+        "name": "Jimbo",
+        "company": "Amazon",
+        "position": "Tech consultant",
+        "industry": "Consulting",
+        "notes": "idk",
+        "contact": "N/A",
+        "interactions": []
+      },
+      {
+        "id": 2,
+        "name": "Lol",
+        "company": "Amazon",
+        "position": "TA Director",
+        "industry": "Technology",
+        "notes": "John@google.com",
+        "contact": "notes..",
+        "interactions": [
+          {
+            "id": 1,
+            "type": "meeting",
+            "notes": "Successful meeting.",
+            "date": "13/05/2024",
+            "isImportant": true
+          },
+          {
+            "id": 2,
+            "type": "email",
+            "notes": "Success",
+            "date": "14/04/2024",
+            "isImportant": false
+          }
+        ]
+      }
+    ]
+  }
