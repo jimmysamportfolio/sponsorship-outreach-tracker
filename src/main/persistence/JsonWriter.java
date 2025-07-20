@@ -5,6 +5,7 @@ import model.LeadTracker;
 import java.io.*;
 
 // modeled after UBC CPSC 210 JsonSerializationDemo
+// Represents a writer that writes JSON representation of LeadTracker to file
 public class JsonWriter {
     
 
