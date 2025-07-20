@@ -22,4 +22,13 @@ public class JsonTest {
         assertEquals(interactions, sponsor.getInteractions());
     }
 
+    protected void checkInteraction(int id, String type, String notes, String date, boolean isImportant,
+            Interaction interaction) {
+        assertEquals(id, interaction.getId());
+        assertEquals(type, interaction.getType());
+        assertEquals(notes, interaction.getNotes());
+        assertEquals(date, interaction.getDate());
+        assertEquals(isImportant, interaction.isImportant());
+
+    }
 }

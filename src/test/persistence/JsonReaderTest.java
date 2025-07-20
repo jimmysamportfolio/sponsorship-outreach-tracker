@@ -55,22 +55,12 @@ public class JsonReaderTest extends JsonTest {
             // doesn't properly test reading interactions, but tests rest of sponsor fields
             checkSponsor(2, "Lol", "Amazon", "TA Director", "Technology", "John@google.com", "notes..", sponsor2Interactions, sponsors.get(1));
             // tests interactions match
-            checkInteraction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsors.get(1), sponsors.get(1).getInteractions().get(0));
-            checkInteraction(2, "email", "Success", "14/04/2024", false, sponsors.get(1), sponsors.get(1).getInteractions().get(1));
+            checkInteraction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsors.get(1).getInteractions().get(0));
+            checkInteraction(2, "email", "Success", "14/04/2024", false, sponsors.get(1).getInteractions().get(1));
             
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
-    }
-
-    private void checkInteraction(int id, String type, String notes, String date, boolean isImportant,
-            Sponsor sponsor, Interaction interaction) {
-        assertEquals(id, interaction.getId());
-        assertEquals(type, interaction.getType());
-        assertEquals(notes, interaction.getNotes());
-        assertEquals(date, interaction.getDate());
-        assertEquals(isImportant, interaction.isImportant());
-        assertEquals(sponsor, interaction.getSponsor());
     }
 
 }
