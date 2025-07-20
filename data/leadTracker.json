@@ -1,0 +1,31 @@
+{
+    "sponsors": [
+        {
+            "notes": "d",
+            "contact": "d",
+            "name": "John",
+            "company": "Grey",
+            "industry": "d",
+            "id": 0,
+            "position": "d",
+            "interactions": [{
+                "date": "d",
+                "notes": "d",
+                "isImportant": true,
+                "id": 0,
+                "type": "d"
+            }]
+        },
+        {
+            "notes": "d",
+            "contact": "d",
+            "name": "d",
+            "company": "d",
+            "industry": "d",
+            "id": 1,
+            "position": "d",
+            "interactions": []
+        }
+    ],
+    "name": "Jimmy's"
+}

@@ -6,8 +6,10 @@ import model.Interaction;
 import model.LeadTracker;
 import model.Sponsor;
 import exceptions.InvalidInputException;
+import persistence.*;
 
-
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -15,9 +17,12 @@ import java.util.Scanner;
 // represents the model for the lead tracker that holds a list of sponsors
 public class LeadTrackerApp {
     private Scanner input;
-    private final LeadTracker leadTracker;
+    private LeadTracker leadTracker;
     private int nextSponsorId;
     private int nextInteractionId;
+    private JsonWriter writer;
+    private static final String DATA_LOCATION = "./data/leadTracker.json"; 
+    private JsonReader reader;
 
     // effects: constructs a LeadTracker and runs application
     public LeadTrackerApp() {
@@ -25,6 +30,8 @@ public class LeadTrackerApp {
         System.out.println("Name of LeadTracker App:");
         String name = input.next();
         leadTracker = new LeadTracker(name);
+        writer = new JsonWriter(DATA_LOCATION);
+        reader = new JsonReader(DATA_LOCATION);
         runLeadTracker();
     }
 
@@ -61,6 +68,8 @@ public class LeadTrackerApp {
         System.out.println("\ti -> Add interaction");
         System.out.println("\tv -> View sponsors: ");
         System.out.println("\tq -> Quit Application:");
+        System.out.println("\ts -> Save Lead Tracker to File");
+        System.out.println("\tl -> Load Lead Tracker From File");
     }
     
     // modifies: this
@@ -77,6 +86,26 @@ public class LeadTrackerApp {
             return true;
         } else if (command.equals("q")) {
             return false;
+        } else if (command.equals("s")) {
+            try {
+                writer.open();
+                writer.write(leadTracker);
+                writer.close();
+                return true;
+            } catch (FileNotFoundException e) {
+                System.out.println("Could Not Find File Path");
+                return true;
+            }
+
+        } else if (command.equals("l")) {
+            try {
+                leadTracker = reader.read();
+                return true;
+            } catch (IOException e) {
+                System.out.println("An Error Occured While Reading From File");
+                return true;
+            }
+
         } else {
             throw new InvalidInputException("User entered an invalid key.");
         }
