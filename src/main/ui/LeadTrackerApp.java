@@ -3,6 +3,7 @@ package ui;
 import java.util.List;
 
 import model.Interaction;
+import model.LeadTracker;
 import model.Sponsor;
 import exceptions.InvalidInputException;
 
@@ -13,15 +14,17 @@ import java.util.Scanner;
 
 // represents the model for the lead tracker that holds a list of sponsors
 public class LeadTrackerApp {
-    private List<Sponsor> leads;
     private Scanner input;
+    private final LeadTracker leadTracker;
     private int nextSponsorId;
     private int nextInteractionId;
 
     // effects: constructs a LeadTracker and runs application
     public LeadTrackerApp() {
         input = new Scanner(System.in);
-        leads = new ArrayList<Sponsor>();
+        System.out.println("Name of LeadTracker App:");
+        String name = input.next();
+        leadTracker = new LeadTracker(name);
         runLeadTracker();
     }
 
@@ -104,7 +107,7 @@ public class LeadTrackerApp {
         String contact = input.next();
 
         Sponsor sponsor = new Sponsor(id, name, company, industry, position, notes, contact);
-        leads.add(sponsor);
+        leadTracker.addSponsor(sponsor);
     }
 
     // modifies: sponsor
@@ -204,14 +207,14 @@ public class LeadTrackerApp {
     // requires: 
     // effects: views all sponsors in the list of potential leads // reprompts invalid inputs
     private void viewSponsorInformation() {
-    if (leads.isEmpty()) {
+    if (leadTracker.getSponsors().isEmpty()) {
         System.out.println("No sponsors available.");
         return;
     }
 
     System.out.println("--------- Sponsor List ---------");
-    for (int i = 0; i < leads.size(); i++) {
-        Sponsor lead = leads.get(i);
+    for (int i = 0; i < leadTracker.getSponsors().size(); i++) {
+        Sponsor lead = leadTracker.getSponsors().get(i);
         System.out.println(i + ". " + lead.getName());
     }
 
@@ -225,10 +228,10 @@ public class LeadTrackerApp {
 
         try {
             int id = Integer.parseInt(inputString);
-            if (id < 0 || id >= leads.size()) {
+            if (id < 0 || id >= leadTracker.getSponsors().size()) {
                 System.out.println("Invalid sponsor ID.");
             } else {
-                Sponsor sponsor = leads.get(id);
+                Sponsor sponsor = leadTracker.getSponsors().get(id);
                 displaySponsorInformation(sponsor);
 
                 System.out.println("Do you want to edit one of this sponsor's interactions? (Y/N)");
@@ -258,12 +261,12 @@ public class LeadTrackerApp {
     }
 
     public List<Sponsor> getLeads() {
-        return leads;
+        return leadTracker.getSponsors();
     }
 
     // effects: returns sponsor of type sponsor in leads that has name that matches sponsorName
     private Sponsor getSponsorFromName(String sponsorName) {
-        for (Sponsor s : leads) {
+        for (Sponsor s : leadTracker.getSponsors()) {
             if (s.getName().equalsIgnoreCase(sponsorName)) {
                 return s;
             } 
