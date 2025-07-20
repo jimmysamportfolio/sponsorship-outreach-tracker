@@ -1,40 +1,40 @@
 {
-    "name": "Jimmy's Lead Tracker",
     "sponsors": [
-      {
-        "id": 2,
-        "name": "Lol",
-        "company": "Amazon",
-        "position": "TA Director",
-        "industry": "Technology",
-        "notes": "John@google.com",
-        "contact": "notes..",
-        "interactions": [
-          {
-            "id": 1,
-            "type": "meeting",
-            "notes": "Successful meeting.",
-            "date": "13/05/2024",
-            "isImportant": true
-          },
-          {
+        {
+            "notes": "John@google.com",
+            "contact": "notes..",
+            "name": "Lol",
+            "company": "Amazon",
+            "industry": "Technology",
             "id": 2,
-            "type": "email",
-            "notes": "Success",
-            "date": "14/04/2024",
-            "isImportant": false
-          }
-        ]
-      },
-      {
-        "id": 0,
-        "name": "Jimbo",
-        "company": "Amazon",
-        "position": "Tech consultant",
-        "industry": "Consulting",
-        "notes": "idk",
-        "contact": "N/A",
-        "interactions": []
-      }
-    ]
-  }
+            "position": "TA Director",
+            "interactions": [
+                {
+                    "date": "13/05/2024",
+                    "notes": "Successful meeting.",
+                    "isImportant": true,
+                    "id": 1,
+                    "type": "meeting"
+                },
+                {
+                    "date": "14/04/2024",
+                    "notes": "Success",
+                    "isImportant": false,
+                    "id": 2,
+                    "type": "email"
+                }
+            ]
+        },
+        {
+            "notes": "idk",
+            "contact": "N/A",
+            "name": "Jimbo",
+            "company": "Amazon",
+            "industry": "Consulting",
+            "id": 0,
+            "position": "Tech consultant",
+            "interactions": []
+        }
+    ],
+    "name": "Jimmy's Lead Tracker"
+}
