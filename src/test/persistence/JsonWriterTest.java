@@ -58,7 +58,7 @@ public class JsonWriterTest extends JsonTest {
             leadTracker.addSponsor(testSponsor);
             
             Interaction testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor2);
-            Interaction testInteraction2 = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", false, testSponsor2);
+            Interaction testInteraction2 = new Interaction(2, "email", "Success", "14/04/2024", false, testSponsor2);
             testSponsor2.addInteraction(testInteraction);
             testSponsor2.addInteraction(testInteraction2);
 
