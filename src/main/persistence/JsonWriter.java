@@ -1,7 +1,6 @@
 package persistence;
 import org.json.JSONObject;
-import model.Sponsor;
-import model.Interaction;
+import model.LeadTracker;
 
 import java.io.*;
 
@@ -23,13 +22,7 @@ public class JsonWriter {
 
     // modifies: this
     // effects: writes JSON representation of Sponsor to file
-    public void write(Sponsor sponsor) {
-
-    }
-
-    // modifies: this
-    // effects: writes JSON representation of Interaction to file
-    public void write(Interaction interaction) {
+    public void write(LeadTracker leadTracker) {
 
     }
 
