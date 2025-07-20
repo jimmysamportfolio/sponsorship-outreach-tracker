@@ -1,24 +1,26 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents an interaction with a sponsor lead 
-public class Interaction {
+public class Interaction implements Writable {
     private int id;
     private String type;
     private String notes;
     private String date;
     private boolean isImportant;
-    private Sponsor sponsor;
 
     // requires: type must be one of: "meeting", "email", "message" or "in-person"
     // date must be in format DD/MM/YYYY
     // effects: constructs an interaction with the initial field values
-    public Interaction(int id, String type, String notes, String date, boolean isImportant, Sponsor sponsor) {
+    public Interaction(int id, String type, String notes, String date, boolean isImportant) {
         this.id = id;
         this.type = type;
         this.notes = notes;
         this.date = date;
         this.isImportant = isImportant;
-        this.sponsor = sponsor;
     }
 
     // modifies: this
@@ -51,10 +53,6 @@ public class Interaction {
         return isImportant;
     }
 
-    public Sponsor getSponsor() {
-        return sponsor;
-    }
-
     // effects: displays detailed information about an interaction
     @Override 
     public String toString() {
@@ -63,8 +61,18 @@ public class Interaction {
                 + "Type: " + getType() + "\n"
                 + "Notes: " + getNotes() + "\n"
                 + "Date: " + getDate() + "\n"
-                + "Important: " + (isImportant() ? "Yes" : "No") + "\n"
-                + "Sponsor: " + getSponsor().getName() + "\n";
+                + "Important: " + (isImportant() ? "Yes" : "No") + "\n";
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("id", id);
+        json.put("type", type);
+        json.put("notes", notes);
+        json.put("date", date);
+        json.put("isImportant", isImportant);
+        return json;
     }
 
 }

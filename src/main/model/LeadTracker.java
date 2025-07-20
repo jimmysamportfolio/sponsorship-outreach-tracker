@@ -1,12 +1,13 @@
 package model;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import persistence.Writable;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class LeadTracker {
+public class LeadTracker implements Writable {
     private String name;
     private List<Sponsor> sponsors;
     
@@ -34,6 +35,24 @@ public class LeadTracker {
     // effects: returns the number of sponsors in this lead tracker
     public int getNumSponsors() {
         return sponsors.size();
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("sponsors", sponsorsToJson());
+        return json;
+    }
+
+    // effects: returns sponsors in this lead tracker as a JSON Array
+    private JSONArray sponsorsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Sponsor s : sponsors) {
+            jsonArray.put(s.toJson());
+        }
+        return jsonArray;
+
     }
 
 }

@@ -1,12 +1,18 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 import java.util.ArrayList;
 
 // Represents a sponsorship lead with an id name, company name, position, industry, event(s) 
 // interested in, notes, contact information, 
 // interaction log, deliverables and the POC 
-public class Sponsor {
+public class Sponsor implements Writable {
     private int id;
     private String name;
     private String company;
@@ -69,4 +75,27 @@ public class Sponsor {
         return contact;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("id", id);
+        json.put("name", name);
+        json.put("company", company);
+        json.put("position", position);
+        json.put("industry", industry);
+        json.put("interactions", interactionsToJson());
+        json.put("notes", notes);
+        json.put("contact", contact);
+        return json;
+    }
+
+    private JSONArray interactionsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Interaction i : interactions) {
+            jsonArray.put(i.toJson());
+        }
+
+        return jsonArray;
+    }
 }
