@@ -1,7 +1,6 @@
 package persistence;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.junit.Test;
@@ -12,8 +11,6 @@ import model.Sponsor;
 
 import static org.junit.Assert.*;
 
-import org.junit.Before;
-import org.junit.Test;
 
 public class JsonReaderTest extends JsonTest {
 

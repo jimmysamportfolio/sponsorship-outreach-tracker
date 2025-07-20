@@ -2,7 +2,6 @@ package persistence;
 
 import model.Sponsor;
 import model.Interaction;
-import model.LeadTracker;
 
 import java.util.List;
 
