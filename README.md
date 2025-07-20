@@ -12,18 +12,9 @@ Each profile will include a:
 - Company
 - Position
 - Industry
-- Event(s) interested in
 - Notes
 - Contact
-- POC
-
-Each sponsor will be labeled in stages:
- 
-- Reached out
-- In Conversation
-- Proposal - including dollar amount
-- Accepted - including dollar amount
-- Rejected
+- Stage
 
 You will be able see the outreach progress and filter by stages. At each stage of outreach there will be notes. There will also be a feature to help remind the user about next-steps, follow ups and deliverables. The app will also allow you to store key information and documents pertaining to the sponsorship such as the MOU or invoice. 
 
