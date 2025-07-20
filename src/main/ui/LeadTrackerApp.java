@@ -199,7 +199,7 @@ public class LeadTrackerApp {
             }
         }
     
-        Interaction interaction = new Interaction(id, type, notes, date, importance, sponsor);
+        Interaction interaction = new Interaction(id, type, notes, date, importance);
         sponsor.addInteraction(interaction);
         System.out.println("Interaction added successfully.");
     }

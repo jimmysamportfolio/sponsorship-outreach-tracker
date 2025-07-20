@@ -15,7 +15,7 @@ public class SponsorTest {
     public void runBefore() {
         testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director",
                 "Technology", "notes...", "joe@exampleemail.com");
-        interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor);
+        interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
     
     }
     @Test
@@ -45,8 +45,7 @@ public class SponsorTest {
         assertEquals(1, testSponsor.getInteractions().size());
         assertEquals(interaction, testSponsor.getInteractions().get(0));
 
-        Interaction interaction2 = new Interaction(2, "meeting", "Successful meeting.", "13/06/2025", true,
-                testSponsor);
+        Interaction interaction2 = new Interaction(2, "meeting", "Successful meeting.", "13/06/2025", true);
         testSponsor.addInteraction(interaction2);
         assertEquals(2, testSponsor.getInteractions().size());
         assertEquals(interaction, testSponsor.getInteractions().get(0));

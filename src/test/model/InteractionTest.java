@@ -10,14 +10,11 @@ import org.junit.Test;
 public class InteractionTest {
     private Interaction testInteraction;
     private Interaction testInteraction2;
-    private Sponsor sponsor;
 
     @Before
     public void runBefore() {
-        sponsor = new Sponsor(3, "John Grey", "Google", "Talent Director",
-                "Technology", "notes...", "joe@exampleemail.com");
-        testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, sponsor);
-        testInteraction2 = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", false, sponsor);
+        testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
+        testInteraction2 = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", false);
     }
 
     @Test
@@ -27,7 +24,6 @@ public class InteractionTest {
         assertEquals("Successful meeting.", testInteraction.getNotes());
         assertEquals("meeting", testInteraction.getType());
         assertEquals(true, testInteraction.isImportant());
-        assertEquals(sponsor, testInteraction.getSponsor());
     }
 
     @Test
@@ -55,8 +51,7 @@ public class InteractionTest {
                 + "Type: meeting\n"
                 + "Notes: Successful meeting.\n"
                 + "Date: 13/05/2024\n"
-                + "Important: Yes\n"
-                + "Sponsor: John Grey\n";
+                + "Important: Yes\n";
 
         assertEquals(expected, testInteraction.toString());
     }
@@ -67,8 +62,7 @@ public class InteractionTest {
                 + "Type: meeting\n"
                 + "Notes: Successful meeting.\n"
                 + "Date: 13/05/2024\n"
-                + "Important: No\n"
-                + "Sponsor: John Grey\n";
+                + "Important: No\n";
         assertEquals(expected, testInteraction2.toString());
     }
 }

@@ -57,8 +57,8 @@ public class JsonWriterTest extends JsonTest {
             leadTracker.addSponsor(testSponsor2);
             leadTracker.addSponsor(testSponsor);
             
-            Interaction testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true, testSponsor2);
-            Interaction testInteraction2 = new Interaction(2, "email", "Success", "14/04/2024", false, testSponsor2);
+            Interaction testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
+            Interaction testInteraction2 = new Interaction(2, "email", "Success", "14/04/2024", false);
             testSponsor2.addInteraction(testInteraction);
             testSponsor2.addInteraction(testInteraction2);
 
@@ -75,13 +75,16 @@ public class JsonWriterTest extends JsonTest {
             
             Sponsor readSponsor = sponsors.get(0);
             Sponsor readSponsor2 = sponsors.get(1);
-            
+            List<Interaction> interactions = sponsors.get(0).getInteractions();
+            Interaction readInteraction = interactions.get(0);
+            Interaction readInteraction2 = interactions.get(1);
 
-            List<Interaction> testInteractions = new ArrayList<>();
-            testInteractions.add(testInteraction);
-            testInteractions.add(testInteraction2);
-            checkSponsor(0, "Jimbo", "Amazon", "Tech consultant", "Consulting", "idk", "N/A", Collections.emptyList(), readSponsor);
-            checkSponsor(2, "Lol", "Amazon", "TA Director", "Technology", "John@google.com", "notes..", testInteractions, readSponsor2);
+            checkSponsor(0, "Jimbo", "Amazon", "Tech consultant", "Consulting", "idk", "N/A", Collections.emptyList(), readSponsor2);
+            checkSponsor(2, "Lol", "Amazon", "TA Director", "Technology", "John@google.com", "notes..", interactions, readSponsor);
+
+            checkInteraction(1, "meeting", "Successful meeting.", "13/05/2024", true, readInteraction);
+            checkInteraction(2, "email", "Success", "14/04/2024", false, readInteraction2);
+
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
