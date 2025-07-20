@@ -55,4 +55,17 @@ public class Interaction {
         return sponsor;
     }
 
+    // effects: displays detailed information about an interaction
+    @Override 
+    public String toString() {
+        return
+                "Interaction Id: " + getId() + "\n"
+                + "Type: " + getType() + "\n"
+                + "Notes: " + getNotes() + "\n"
+                + "Date: " + getDate() + "\n"
+                + "Important: " + (isImportant() ? "Yes" : "No") + "\n"
+                + "Sponsor: " + getSponsor().getName() + "\n";
+    }
+
 }
+
