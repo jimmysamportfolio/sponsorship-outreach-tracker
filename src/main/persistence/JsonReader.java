@@ -88,7 +88,7 @@ public class JsonReader {
         String type = jsonObject.getString("type");
         String notes = jsonObject.getString("notes");
         String date = jsonObject.getString("date");
-        boolean isImportant= jsonObject.getBoolean("isImportant");
+        boolean isImportant = jsonObject.getBoolean("isImportant");
         Interaction ineraction = new Interaction(id, type, notes, date, isImportant);
         sponsor.addInteraction(ineraction);
     }

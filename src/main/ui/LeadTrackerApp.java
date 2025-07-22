@@ -235,45 +235,45 @@ public class LeadTrackerApp {
     // requires: 
     // effects: views all sponsors in the list of potential leads // reprompts invalid inputs
     private void viewSponsorInformation() {
-    if (leadTracker.getSponsors().isEmpty()) {
-        System.out.println("No sponsors available.");
-        return;
-    }
-
-    System.out.println("--------- Sponsor List ---------");
-    for (int i = 0; i < leadTracker.getSponsors().size(); i++) {
-        Sponsor lead = leadTracker.getSponsors().get(i);
-        System.out.println(i + ". " + lead.getName());
-    }
-
-    while (true) {
-        System.out.println("--------- View individual sponsor by typing ID (or type q to quit): ---------");
-        String inputString = input.next();
-
-        if (inputString.equalsIgnoreCase("q")) {
+        if (leadTracker.getSponsors().isEmpty()) {
+            System.out.println("No sponsors available.");
             return;
         }
 
-        try {
-            int id = Integer.parseInt(inputString);
-            if (id < 0 || id >= leadTracker.getSponsors().size()) {
-                System.out.println("Invalid sponsor ID.");
-            } else {
-                Sponsor sponsor = leadTracker.getSponsors().get(id);
-                displaySponsorInformation(sponsor);
+        System.out.println("--------- Sponsor List ---------");
+        for (int i = 0; i < leadTracker.getSponsors().size(); i++) {
+            Sponsor lead = leadTracker.getSponsors().get(i);
+            System.out.println(i + ". " + lead.getName());
+        }
 
-                System.out.println("Do you want to edit one of this sponsor's interactions? (Y/N)");
-                String editResponse = input.next().toLowerCase();
-                if (editResponse.equals("y")) {
-                    editInteractionForSponsor(sponsor);
-                }
+        while (true) {
+            System.out.println("--------- View individual sponsor by typing ID (or type q to quit): ---------");
+            String inputString = input.next();
+
+            if (inputString.equalsIgnoreCase("q")) {
                 return;
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter a number.");
+
+            try {
+                int id = Integer.parseInt(inputString);
+                if (id < 0 || id >= leadTracker.getSponsors().size()) {
+                    System.out.println("Invalid sponsor ID.");
+                } else {
+                    Sponsor sponsor = leadTracker.getSponsors().get(id);
+                    displaySponsorInformation(sponsor);
+
+                    System.out.println("Do you want to edit one of this sponsor's interactions? (Y/N)");
+                    String editResponse = input.next().toLowerCase();
+                    if (editResponse.equals("y")) {
+                        editInteractionForSponsor(sponsor);
+                    }
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
+            }
         }
     }
-}
 
     // effects: displays information about a sponsor
     private void displaySponsorInformation(Sponsor sponsor) {
