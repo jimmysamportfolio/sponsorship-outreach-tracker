@@ -7,6 +7,7 @@ import persistence.Writable;
 import java.util.ArrayList;
 import java.util.List;
 
+// represents a leadtracker with name and sponsors in the tracker
 public class LeadTracker implements Writable {
     private String name;
     private List<Sponsor> sponsors;
@@ -37,6 +38,7 @@ public class LeadTracker implements Writable {
         return sponsors.size();
     }
 
+    // effects: returns object with fields as a JSONObject 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

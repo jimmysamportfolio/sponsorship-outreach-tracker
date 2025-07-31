@@ -75,6 +75,7 @@ public class Sponsor implements Writable {
         return contact;
     }
 
+    // EFFECTS: returns object fields as a JSONObject 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -89,6 +90,7 @@ public class Sponsor implements Writable {
         return json;
     }
 
+    // EFFECTS: returns sponsor interactions as a JSONArray
     private JSONArray interactionsToJson() {
         JSONArray jsonArray = new JSONArray();
 

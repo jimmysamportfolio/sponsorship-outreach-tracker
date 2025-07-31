@@ -64,6 +64,7 @@ public class Interaction implements Writable {
                 + "Important: " + (isImportant() ? "Yes" : "No") + "\n";
     }
 
+    // effects: returns object with field values as a JSONObject
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

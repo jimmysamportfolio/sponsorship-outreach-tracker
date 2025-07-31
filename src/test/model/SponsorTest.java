@@ -16,8 +16,9 @@ public class SponsorTest {
         testSponsor = new Sponsor(3, "John Grey", "Google", "Talent Director",
                 "Technology", "notes...", "joe@exampleemail.com");
         interaction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
-    
+
     }
+    
     @Test
     public void testConstructor() {
         assertEquals(3, testSponsor.getId());
@@ -52,6 +53,5 @@ public class SponsorTest {
         assertEquals(interaction2, testSponsor.getInteractions().get(1));
 
     }
-
 
 }

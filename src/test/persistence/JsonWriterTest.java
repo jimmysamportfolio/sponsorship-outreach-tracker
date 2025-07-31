@@ -7,12 +7,19 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
 public class JsonWriterTest extends JsonTest {
     private LeadTracker leadTracker;
+    private Sponsor testSponsor;
+    private Sponsor testSponsor2;
+    private JsonWriter writer;
+    private JsonReader reader;
+    private Interaction testInteraction;
+    private Interaction testInteraction2;
 
     @Before
     public void runBefore() {
@@ -51,35 +58,21 @@ public class JsonWriterTest extends JsonTest {
     @Test
     public void testWriterGeneralLeadTracker() {
         try {
-            Sponsor testSponsor = new Sponsor(0, "Jimbo", "Amazon", "Tech consultant", "Consulting", "idk", "N/A");
-            Sponsor testSponsor2 = new Sponsor(2, "Lol", "Amazon", "TA Director", "Technology", "John@google.com", "notes..");
-            leadTracker.addSponsor(testSponsor2);
-            leadTracker.addSponsor(testSponsor);
-            
-            Interaction testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
-            Interaction testInteraction2 = new Interaction(2, "email", "Success", "14/04/2024", false);
-            testSponsor2.addInteraction(testInteraction);
-            testSponsor2.addInteraction(testInteraction2);
-
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralLeadTracker.json");
-            writer.open();
-            writer.write(leadTracker);
-            writer.close();
-
-            JsonReader reader = new JsonReader("./data/testWriterGeneralLeadTracker.json");
-            leadTracker = reader.read();
+            setupGeneralTest();
             assertEquals("Jimmy's Lead Tracker", leadTracker.getName());
             List<Sponsor> sponsors = leadTracker.getSponsors();
             assertEquals(2, sponsors.size());
-            
+
             Sponsor readSponsor = sponsors.get(0);
             Sponsor readSponsor2 = sponsors.get(1);
             List<Interaction> interactions = sponsors.get(0).getInteractions();
             Interaction readInteraction = interactions.get(0);
             Interaction readInteraction2 = interactions.get(1);
 
-            checkSponsor(0, "Jimbo", "Amazon", "Tech consultant", "Consulting", "idk", "N/A", Collections.emptyList(), readSponsor2);
-            checkSponsor(2, "Lol", "Amazon", "TA Director", "Technology", "John@google.com", "notes..", interactions, readSponsor);
+            checkSponsor(0, "Jimbo", "Amazon", "Tech consultant",
+                    "Consulting", "idk", "N/A", Collections.emptyList(), readSponsor2);
+            checkSponsor(2, "Lol", "Amazon", "TA Director",
+                    "Technology", "John@google.com", "notes..", interactions, readSponsor);
 
             checkInteraction(1, "meeting", "Successful meeting.", "13/05/2024", true, readInteraction);
             checkInteraction(2, "email", "Success", "14/04/2024", false, readInteraction2);
@@ -87,6 +80,27 @@ public class JsonWriterTest extends JsonTest {
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
+    }
+
+    private void setupGeneralTest() throws FileNotFoundException, IOException {
+        testSponsor = new Sponsor(0, "Jimbo", "Amazon", "Tech consultant", "Consulting", "idk", "N/A");
+        testSponsor2 = new Sponsor(2, "Lol", "Amazon", "TA Director",
+                "Technology", "John@google.com", "notes..");
+        leadTracker.addSponsor(testSponsor2);
+        leadTracker.addSponsor(testSponsor);
+
+        testInteraction = new Interaction(1, "meeting", "Successful meeting.", "13/05/2024", true);
+        testInteraction2 = new Interaction(2, "email", "Success", "14/04/2024", false);
+        testSponsor2.addInteraction(testInteraction);
+        testSponsor2.addInteraction(testInteraction2);
+
+        writer = new JsonWriter("./data/testWriterGeneralLeadTracker.json");
+        writer.open();
+        writer.write(leadTracker);
+        writer.close();
+
+        reader = new JsonReader("./data/testWriterGeneralLeadTracker.json");
+        leadTracker = reader.read();
     }
 
 }
