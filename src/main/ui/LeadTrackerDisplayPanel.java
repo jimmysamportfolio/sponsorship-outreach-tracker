@@ -7,12 +7,12 @@ import model.LeadTracker;
 import model.Sponsor;
 
 // Represents a panel that displays all Sponsors added to the Lead Tracker
-public class LeadTrackerDisplayPannel extends JPanel {
+public class LeadTrackerDisplayPanel extends JPanel {
     private LeadTracker leadTracker;
     private JFrame parent;
 
     // EFFECTS: Constructs the display pannel and initializes its layout 
-    public LeadTrackerDisplayPannel(JFrame parent, LeadTracker leadTracker) {
+    public LeadTrackerDisplayPanel(JFrame parent, LeadTracker leadTracker) {
         this.leadTracker = leadTracker;
         this.parent = parent;
         setLayout(new BorderLayout());

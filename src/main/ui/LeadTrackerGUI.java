@@ -18,8 +18,8 @@ public class LeadTrackerGUI extends JFrame {
 
     private LeadTracker leadTracker;
     private JsonReader jsonReader;
-    private LeadTrackerControlPannel controlPanel;
-    private LeadTrackerDisplayPannel displayPanel;
+    private LeadTrackerControlPanel controlPanel;
+    private LeadTrackerDisplayPanel displayPanel;
 
     // EFFECTS: Constructs the main application GUI window.
     // Sets title, layout, size, and initializes GUI component.
@@ -34,8 +34,8 @@ public class LeadTrackerGUI extends JFrame {
         jsonReader =  new JsonReader(JSON_DATA_LOCATION);
         startingPrompt();
 
-        displayPanel = new LeadTrackerDisplayPannel(this, leadTracker);
-        controlPanel = new LeadTrackerControlPannel(this, leadTracker, displayPanel);
+        displayPanel = new LeadTrackerDisplayPanel(this, leadTracker);
+        controlPanel = new LeadTrackerControlPanel(this, leadTracker, displayPanel);
         add(controlPanel, BorderLayout.WEST); 
         add(new JScrollPane(displayPanel), BorderLayout.CENTER);
         setVisible(true);

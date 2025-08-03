@@ -22,16 +22,16 @@ public class LeadTrackerControlPanel extends JPanel {
     private JButton addSponsorButton;
     private JButton saveButton;
     private JButton loadButton;
-    private LeadTrackerDisplayPannel displayPannel;
+    private LeadTrackerDisplayPanel displayPanel;
     private JFrame parent;
 
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
     // EFFECTS: Constructs the control pannel with buttons and event handlers
-    public LeadTrackerControlPanel(JFrame parent, LeadTracker leadTracker, LeadTrackerDisplayPannel displayPannel) {
+    public LeadTrackerControlPanel(JFrame parent, LeadTracker leadTracker, LeadTrackerDisplayPanel displayPanel) {
         this.leadTracker = leadTracker;
-        this.displayPannel = displayPannel;
+        this.displayPanel = displayPanel;
         this.parent = parent;
         jsonWriter = new JsonWriter(JSON_DATA_LOCATION);
         jsonReader = new JsonReader(JSON_DATA_LOCATION);
@@ -100,7 +100,7 @@ public class LeadTrackerControlPanel extends JPanel {
         Sponsor sponsor = new Sponsor(id, name, company, position, industry, contact, notes);
         leadTracker.addSponsor(sponsor);
         JOptionPane.showMessageDialog(parent, "Sponsor added successfully.");
-        displayPannel.refreshSponsorList();
+        displayPanel.refreshSponsorList();
     }
 
     // EFFECTS: Handles Saving the application to file
@@ -121,7 +121,7 @@ public class LeadTrackerControlPanel extends JPanel {
         try {
             leadTracker = jsonReader.read();
             JOptionPane.showMessageDialog(parent, "Succesfully saved application");
-            displayPannel.refreshSponsorList();
+            displayPanel.refreshSponsorList();
         } catch (IOException e) {
             JOptionPane.showMessageDialog(parent, "An error occured while reading from file");
         }
