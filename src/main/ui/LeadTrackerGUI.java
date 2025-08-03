@@ -4,12 +4,8 @@ import java.awt.BorderLayout;
 
 import model.LeadTracker;
 import persistence.JsonReader;
-import persistence.JsonWriter;
 
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 // Represents the main application window.
@@ -22,7 +18,8 @@ public class LeadTrackerGUI extends JFrame {
 
     private LeadTracker leadTracker;
     private JsonReader jsonReader;
-    private JsonWriter jsonWriter;
+    private LeadTrackerControlPannel controlPanel;
+    private LeadTrackerDisplayPannel displayPanel;
 
     // EFFECTS: Constructs the main application GUI window.
     // Sets title, layout, size, and initializes GUI component.
@@ -31,10 +28,17 @@ public class LeadTrackerGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(GUI_WIDTH, GUI_HEIGHT);
         setLayout(new BorderLayout());
-        setVisible(true);
         setUndecorated(false);
         pack();
+
+        jsonReader =  new JsonReader(JSON_DATA_LOCATION);
         startingPrompt();
+
+        displayPanel = new LeadTrackerDisplayPannel(this, leadTracker);
+        controlPanel = new LeadTrackerControlPannel(this, leadTracker, displayPanel);
+        add(controlPanel, BorderLayout.WEST); 
+        add(new JScrollPane(displayPanel), BorderLayout.CENTER);
+        setVisible(true);
     }
 
     // MODIFIES: this
@@ -73,7 +77,6 @@ public class LeadTrackerGUI extends JFrame {
                 System.exit(0);
             } else if (!name.trim().isEmpty()) {
                 leadTracker = new LeadTracker(name);
-                // TODO: Update UI to reflect new changes
                 keepGoing = false;
             } else {
                 JOptionPane.showMessageDialog(this, "Name cannot be empty. Try again.");
@@ -88,7 +91,6 @@ public class LeadTrackerGUI extends JFrame {
         while (keepGoing) {
             try {
                 leadTracker = jsonReader.read();
-                // TODO: Update UI to reflect new changes
                 keepGoing = false;
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(this,
