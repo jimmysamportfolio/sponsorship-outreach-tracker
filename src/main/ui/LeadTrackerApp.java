@@ -93,6 +93,7 @@ public class LeadTrackerApp {
         }
     }
 
+    // modifies: this
     // effects: loads leadtracker from leadTracker.json 
     private boolean loadFromFile() {
         try {
