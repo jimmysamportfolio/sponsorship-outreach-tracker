@@ -36,6 +36,26 @@ public class LeadTrackerGUI extends JFrame {
         setUndecorated(false);
         pack();
     }
+    
+    // MODIFIES: this
+    // EFFECTS: Prompts user to either create a new lead tracker app or load the existing one from file. 
+    private void startingPrompt() {
+
+    }
+
+    // MODIIES: this
+    // EFFECTS: Creates a new empty leadTracker instance with only name
+    private void createNewLeadTracker() {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Loads an existing lead tracker from file
+    private void loadLeadTrackerFromFile() {
+
+    }
+
+
 
 
 }
