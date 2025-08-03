@@ -13,12 +13,14 @@ public class SponsorDetailPanel extends JDialog {
     private static final String TAB = "    ";
     private JTextArea sponsorDetails;
     private JPanel interactionPanel;
+    private JFrame parent;
 
     // EFFECTS: Constructs a panel with information about the sponsor, as well as
     // the option to add an interaction
     public SponsorDetailPanel(JFrame parent, Sponsor sponsor) {
         super(parent, "Sponsor Details: " + sponsor.getName(), true);
         this.sponsor = sponsor;
+        this.parent = parent;
 
         setLayout(new BorderLayout());
         setSize(600, 400);
@@ -64,30 +66,33 @@ public class SponsorDetailPanel extends JDialog {
     private void refreshInteractionDisplay() {
         interactionPanel.removeAll();
         List<Interaction> interactions = sponsor.getInteractions();
-
         if (interactions.isEmpty()) {
             interactionPanel.add(new JLabel("No interactions yet."));
         } else {
             for (Interaction i : interactions) {
-                JPanel row = new JPanel(new BorderLayout());
-                JPanel infoPanel = new JPanel();
-                infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-                infoPanel.setOpaque(false);
-                infoPanel.add(new JLabel("ID: " + i.getId()));
-                infoPanel.add(new JLabel("Type: " + i.getType()));
-                infoPanel.add(new JLabel("Notes: " + i.getNotes()));
-                infoPanel.add(new JLabel("Date: " + i.getDate()));
-                infoPanel.add(new JLabel(i.isImportant() ? "IMPORTANT" : "Not Important"));
-                JButton editButton = new JButton("Edit Notes");
-                editButton.addActionListener(e -> handleEditInteractionNotes(i));
-                row.add(infoPanel, BorderLayout.CENTER);
-                row.add(editButton, BorderLayout.EAST);
-                row.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-                interactionPanel.add(row);
+                addInteractionRow(i);
             }
         }
         interactionPanel.revalidate();
         interactionPanel.repaint();
+    }
+
+    private void addInteractionRow(Interaction i) {
+        JPanel row = new JPanel(new BorderLayout());
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
+        infoPanel.setOpaque(false);
+        infoPanel.add(new JLabel("ID: " + i.getId()));
+        infoPanel.add(new JLabel("Type: " + i.getType()));
+        infoPanel.add(new JLabel("Notes: " + i.getNotes()));
+        infoPanel.add(new JLabel("Date: " + i.getDate()));
+        infoPanel.add(new JLabel(i.isImportant() ? "IMPORTANT" : "Not Important"));
+        JButton editButton = new JButton("Edit Notes");
+        editButton.addActionListener(e -> handleEditInteractionNotes(i));
+        row.add(infoPanel, BorderLayout.CENTER);
+        row.add(editButton, BorderLayout.EAST);
+        row.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        interactionPanel.add(row);
     }
 
     // EFFECTS: Handles adding interactions to the sponsor
@@ -95,14 +100,12 @@ public class SponsorDetailPanel extends JDialog {
         // Retrieving information necessary
         int id = sponsor.getInteractions().size();
         String type = JOptionPane.showInputDialog(this, "Enter interaction type:");
-        if (type == null || type.trim().isEmpty())
-            return;
         String notes = JOptionPane.showInputDialog(this, "Enter interaction notes:");
-        if (notes == null)
-            return;
         String date = JOptionPane.showInputDialog(this, "Date:");
-        if (date == null)
+        if (type == null || notes == null || date == null) {
+            JOptionPane.showMessageDialog(parent, "Failed to add Interaction. Please enter complete fields.");
             return;
+        }
         int result = JOptionPane.showConfirmDialog(this, "Is this interaction important?",
                 "Importance", JOptionPane.YES_NO_OPTION);
         boolean importance = (result == JOptionPane.YES_OPTION);
@@ -121,7 +124,7 @@ public class SponsorDetailPanel extends JDialog {
         String newNotes = JOptionPane.showInputDialog(this, "Edit notes:", interaction.getNotes());
         if (newNotes != null) {
             interaction.setNotes(newNotes);
-            refreshInteractionDisplay(); 
+            refreshInteractionDisplay();
         }
     }
 

@@ -68,39 +68,29 @@ public class LeadTrackerControlPanel extends JPanel {
     // MODIFIES: leadTracker
     // EFFECTS: Prompts user for sponsor details and adds new sponsor
     private void handleAddSponsor() {
-        int id = leadTracker.getNumSponsors();
-        String name = JOptionPane.showInputDialog(parent, "Enter sponsor name:");
-        if (name == null || name.trim().isEmpty()) {
+        Sponsor sponsor = promptForSponsor();
+        if (sponsor == null) {
+            JOptionPane.showMessageDialog(parent, "Failed to add sponsor. Please enter complete fields.");
             return;
         }
-        String company = JOptionPane.showInputDialog(parent, "Enter company:");
-        if (company == null) {
-            return;
-        }
-
-        String position = JOptionPane.showInputDialog(parent, "Enter position:");
-        if (position == null) {
-            return;
-        }
-
-        String industry = JOptionPane.showInputDialog(parent, "Enter industry:");
-        if (industry == null) {
-            return;
-        }
-
-        String contact = JOptionPane.showInputDialog(parent, "Enter contact info:");
-        if (contact == null) {
-            return;
-        }
-
-        String notes = JOptionPane.showInputDialog(parent, "Enter notes:");
-        if (notes == null) {
-            return;
-        }
-        Sponsor sponsor = new Sponsor(id, name, company, position, industry, contact, notes);
         leadTracker.addSponsor(sponsor);
         JOptionPane.showMessageDialog(parent, "Sponsor added successfully.");
         displayPanel.refreshSponsorList();
+    }
+
+    private Sponsor promptForSponsor() {
+        int id = leadTracker.getNumSponsors();
+        String name = JOptionPane.showInputDialog(parent, "Enter sponsor name:");
+        String company = JOptionPane.showInputDialog(parent, "Enter company:");
+        String position = JOptionPane.showInputDialog(parent, "Enter position:");
+        String industry = JOptionPane.showInputDialog(parent, "Enter industry:");
+        String contact = JOptionPane.showInputDialog(parent, "Enter contact info:");
+        String notes = JOptionPane.showInputDialog(parent, "Enter notes:");
+        if (notes == null || name == null || company == null
+                || position == null || industry == null || contact == null) {
+            return null;
+        }
+        return new Sponsor(id, name, company, position, industry, contact, notes);
     }
 
     // EFFECTS: Handles Saving the application to file
