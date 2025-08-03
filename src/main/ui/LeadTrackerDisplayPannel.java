@@ -20,7 +20,7 @@ public class LeadTrackerDisplayPannel extends JPanel {
     }
 
     // EFFECTS: Refreshes and displays the sponsor list
-    private void refreshSponsorList() {
+    public void refreshSponsorList() {
         removeAll();
         JPanel sponsorListPanel = new JPanel();
         sponsorListPanel.setLayout(new BoxLayout(sponsorListPanel, BoxLayout.Y_AXIS));
