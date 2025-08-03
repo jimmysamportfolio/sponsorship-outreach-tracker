@@ -19,6 +19,7 @@ public class LeadTrackerDisplayPannel extends JPanel {
         refreshSponsorList();
     }
 
+    // MODIFIES: leadTracker
     // EFFECTS: Refreshes and displays the sponsor list
     public void refreshSponsorList() {
         removeAll();
