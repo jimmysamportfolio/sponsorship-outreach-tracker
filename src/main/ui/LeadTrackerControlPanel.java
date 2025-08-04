@@ -59,7 +59,7 @@ public class LeadTrackerControlPanel extends JPanel {
         saveButton.addActionListener(e -> handleSaveApplication());
     }
 
-    // MODIFIES: leadTracker
+    // MODIFIES: leadTracker, displayPanel
     // EFFECTS: Prompts user for sponsor details and adds new sponsor
     private void handleAddSponsor() {
         Sponsor sponsor = promptForSponsor();
@@ -72,6 +72,7 @@ public class LeadTrackerControlPanel extends JPanel {
         displayPanel.refreshSponsorList();
     }
 
+    // EFFECTS: prompts user to enter sponsor information
     private Sponsor promptForSponsor() {
         int id = leadTracker.getNumSponsors();
         String name = JOptionPane.showInputDialog(parent, "Enter sponsor name:");
@@ -80,13 +81,19 @@ public class LeadTrackerControlPanel extends JPanel {
         String industry = JOptionPane.showInputDialog(parent, "Enter industry:");
         String contact = JOptionPane.showInputDialog(parent, "Enter contact info:");
         String notes = JOptionPane.showInputDialog(parent, "Enter notes:");
-        if (notes == null || name == null || company == null
-                || position == null || industry == null || contact == null) {
+        if (isNullOrEmpty(name) || isNullOrEmpty(company) || isNullOrEmpty(position)
+                || isNullOrEmpty(industry) || isNullOrEmpty(contact) || isNullOrEmpty(notes)) {
             return null;
         }
         return new Sponsor(id, name, company, position, industry, contact, notes);
     }
 
+    // EFFECTS: returns true if s is empty or null
+    private boolean isNullOrEmpty(String s) {
+        return s == null || s.trim().isEmpty();
+    }
+
+    // MODIFIES: jsonWriter
     // EFFECTS: Handles Saving the application to file
     private void handleSaveApplication() {
         try {

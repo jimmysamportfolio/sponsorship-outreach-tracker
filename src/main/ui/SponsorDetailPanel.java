@@ -102,7 +102,7 @@ public class SponsorDetailPanel extends JDialog {
         String type = JOptionPane.showInputDialog(this, "Enter interaction type:");
         String notes = JOptionPane.showInputDialog(this, "Enter interaction notes:");
         String date = JOptionPane.showInputDialog(this, "Date:");
-        if (type == null || notes == null || date == null) {
+        if (isNullOrEmpty(type) || isNullOrEmpty(notes) || isNullOrEmpty(date)) {
             JOptionPane.showMessageDialog(parent, "Failed to add Interaction. Please enter complete fields.");
             return;
         }
@@ -126,6 +126,11 @@ public class SponsorDetailPanel extends JDialog {
             interaction.setNotes(newNotes);
             refreshInteractionDisplay();
         }
+    }
+
+    // EFFECTS: returns true if string is null or empty after trimming
+    private boolean isNullOrEmpty(String s) {
+        return s == null || s.trim().isEmpty();
     }
 
     // EFFECTS: Returns a formatted string of sponsor information
