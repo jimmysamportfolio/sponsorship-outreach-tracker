@@ -76,19 +76,59 @@ public class LeadTrackerControlPanel extends JPanel {
     // EFFECTS: Prompts the user to select a filter option and criteria, then
     // filters the sponsor list
     private void handleFilter() {
-        
+        String[] options = { "Name", "Industry", "Company", "Position" };
+        String filterType = (String) JOptionPane.showInputDialog(parent,
+                "Choose a filter option:",
+                "Filter Sponsors",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]);
+        if (filterType == null) {
+            return; // User canceled the dialog
+        }
+        String filterCriteria = JOptionPane.showInputDialog(parent,
+                "Enter " + filterType + " to filter by:");
+        if (filterCriteria == null || filterCriteria.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(parent, "Filter criteria cannot be empty.");
+            return;
+        }
+
+        // Get the master list from leadTracker without modifying it
+        List<Sponsor> allSponsors = leadTracker.getSponsors();
+        List<Sponsor> filteredSponsors = new ArrayList<>();
+
+        for (Sponsor sponsor : allSponsors) {
+            if (matchesFilter(sponsor, filterType, filterCriteria)) {
+                filteredSponsors.add(sponsor);
+            }
+        }
+
+        // Pass the newly created filtered list to the display panel
+        displayPanel.refreshSponsorList(filteredSponsors);
     }
 
     // EFFECTS: Checks if a sponsor matches the given filter type and criteria
     private boolean matchesFilter(Sponsor sponsor, String filterType, String criteria) {
-        
+        String criteriaLowerCase = criteria.toLowerCase();
+        switch (filterType) {
+            case "Name":
+                return sponsor.getName().toLowerCase().contains(criteriaLowerCase);
+            case "Industry":
+                return sponsor.getIndustry().toLowerCase().contains(criteriaLowerCase);
+            case "Company":
+                return sponsor.getCompany().toLowerCase().contains(criteriaLowerCase);
+            case "Position":
+                return sponsor.getCompany().toLowerCase().contains(criteriaLowerCase);
+            default:
+                return false;
         }
     }
 
     // MODIFIES: displayPanel
     // EFFECTS: Resets the display to show all sponsors
     private void handleResetFilter() {
-        
+        displayPanel.refreshSponsorList(leadTracker.getSponsors());
     }
 
     // EFFECTS: Displays a chart showing sponsor distribution by industry
