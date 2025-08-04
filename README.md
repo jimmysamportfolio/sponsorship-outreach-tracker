@@ -42,3 +42,13 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 
 - As a user, I want to be able to save my lead tracker to file
 - As a user, I want to be able to be given the option to lead my lead tracker from file
+
+**Instructions for End User**
+
+- You can start by either creating a new lead tracker with a new name or loading the existing one from file as prompted at the start of the application. 
+- You can add a sponsor the the lead tracker by clicking add sponsor, which will display the sponsor to the right of the panel. 
+- You can generate the first required action related to the user story "adding multiple sponsors to my Lead Tracker" by clicking filter and selecting which field to filter by to show a filtered list of sponsors.
+- You can generate the second required action related to the user story "adding multiple sponsors to my Lead Tracker" by clicking details and then adding an interaction to a sponsor as prompted, which you can the edit later on by clicking edit notes. 
+- You can locate my visual component by clicking View Industry Chart in the control panel to the left
+- You can save the state of my application by clicking Save in the control panel to the left
+- You can reload the state of my application by clicking Load from file as prompted when you startup the application. 
