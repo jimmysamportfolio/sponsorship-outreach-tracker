@@ -1,6 +1,8 @@
 package ui;
 
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -23,6 +25,8 @@ public class LeadTrackerControlPanel extends JPanel {
     private LeadTrackerDisplayPanel displayPanel;
     private JFrame parent;
     private JButton showIndustryChartButton;
+    private JButton filterButton;
+    private JButton resetFilterButton;
 
     private JsonWriter jsonWriter;
 
@@ -44,14 +48,18 @@ public class LeadTrackerControlPanel extends JPanel {
         addSponsorButton = new JButton("Add Sponsor");
         saveButton = new JButton("Save");
         showIndustryChartButton = new JButton("View industry chart");
+        filterButton = new JButton("Filter");
+        resetFilterButton = new JButton("Reset Filter");
     }
 
     // MODIFIES: this
-    // EFFECTS: Adds ONLY the buttons required in the panel to the panel
+    // EFFECTS: Adds the buttons required in the panel to the panel
     private void addButtonsToPanel() {
         add(addSponsorButton);
         add(saveButton);
         add(showIndustryChartButton);
+        add(filterButton);
+        add(resetFilterButton);
     }
 
     // MODIFIES: this
@@ -60,6 +68,27 @@ public class LeadTrackerControlPanel extends JPanel {
         addSponsorButton.addActionListener(e -> handleAddSponsor());
         saveButton.addActionListener(e -> handleSaveApplication());
         showIndustryChartButton.addActionListener(e -> handleShowIndustryChart());
+        filterButton.addActionListener(e -> handleFilter());
+        resetFilterButton.addActionListener(e -> handleResetFilter());
+    }
+
+    // MODIFIES: displayPanel
+    // EFFECTS: Prompts the user to select a filter option and criteria, then
+    // filters the sponsor list
+    private void handleFilter() {
+        
+    }
+
+    // EFFECTS: Checks if a sponsor matches the given filter type and criteria
+    private boolean matchesFilter(Sponsor sponsor, String filterType, String criteria) {
+        
+        }
+    }
+
+    // MODIFIES: displayPanel
+    // EFFECTS: Resets the display to show all sponsors
+    private void handleResetFilter() {
+        
     }
 
     // EFFECTS: Displays a chart showing sponsor distribution by industry
@@ -82,7 +111,7 @@ public class LeadTrackerControlPanel extends JPanel {
         }
         leadTracker.addSponsor(sponsor);
         JOptionPane.showMessageDialog(parent, "Sponsor added successfully.");
-        displayPanel.refreshSponsorList();
+        displayPanel.refreshSponsorList(leadTracker.getSponsors());
     }
 
     // EFFECTS: prompts user to enter sponsor information

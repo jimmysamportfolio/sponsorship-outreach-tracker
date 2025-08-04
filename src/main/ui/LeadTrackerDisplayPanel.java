@@ -2,30 +2,28 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 import model.LeadTracker;
 import model.Sponsor;
 
 // Represents a panel that displays all Sponsors added to the Lead Tracker
 public class LeadTrackerDisplayPanel extends JPanel {
-    private LeadTracker leadTracker;
     private JFrame parent;
 
     // EFFECTS: Constructs the display pannel and initializes its layout 
     public LeadTrackerDisplayPanel(JFrame parent, LeadTracker leadTracker) {
-        this.leadTracker = leadTracker;
         this.parent = parent;
         setLayout(new BorderLayout());
-        refreshSponsorList();
+        refreshSponsorList(leadTracker.getSponsors());
     }
 
-    // MODIFIES: leadTracker
-    // EFFECTS: Refreshes and displays the sponsor list
-    public void refreshSponsorList() {
+    // EFFECTS: Refreshes and displays the sponsor list with the new given sponsors
+    public void refreshSponsorList(List<Sponsor> sponsors) {
         removeAll();
         JPanel sponsorListPanel = new JPanel();
         sponsorListPanel.setLayout(new BoxLayout(sponsorListPanel, BoxLayout.Y_AXIS));
-        for (Sponsor sponsor : leadTracker.getSponsors()) {
+        for (Sponsor sponsor : sponsors) {
             JPanel row = new JPanel(new BorderLayout());
             JLabel title = new JLabel(sponsor.getName() + " (" + sponsor.getCompany() + ")");
             JButton detailsButton = new JButton("Details");
