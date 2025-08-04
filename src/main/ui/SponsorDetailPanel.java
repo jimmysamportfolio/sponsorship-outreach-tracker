@@ -43,6 +43,8 @@ public class SponsorDetailPanel extends JDialog {
         setVisible(true);
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets up the split pane between sponsor details and interaction information
     private void setupSplitPane(Sponsor sponsor) {
         // Left pane: sponsor info
         sponsorDetails = new JTextArea();
@@ -77,6 +79,8 @@ public class SponsorDetailPanel extends JDialog {
         interactionPanel.repaint();
     }
 
+    // MODIFIES: this
+    // EFFECTS: Adds Interaction row to the panel
     private void addInteractionRow(Interaction i) {
         JPanel row = new JPanel(new BorderLayout());
         JPanel infoPanel = new JPanel();
@@ -95,6 +99,7 @@ public class SponsorDetailPanel extends JDialog {
         interactionPanel.add(row);
     }
 
+    // MODIFIES: this, sponsor
     // EFFECTS: Handles adding interactions to the sponsor
     private void handleAddInteraction() {
         // Retrieving information necessary
@@ -118,6 +123,7 @@ public class SponsorDetailPanel extends JDialog {
         refreshInteractionDisplay();
     }
 
+    // MODIFIES: this
     // EFFECTS: Prompts user to edit notes for the given interaction and updates the
     // display
     private void handleEditInteractionNotes(Interaction interaction) {
@@ -143,17 +149,6 @@ public class SponsorDetailPanel extends JDialog {
         sb.append("Industry: ").append(sponsor.getIndustry()).append("\n");
         sb.append("Notes: ").append(sponsor.getNotes()).append("\n");
         sb.append("Contact: ").append(sponsor.getContact()).append("\n");
-        if (sponsor.getInteractions().isEmpty()) {
-            sb.append("No interactions yet.\n");
-        } else {
-            sb.append("Interactions:\n");
-            for (int i = 0; i < sponsor.getInteractions().size(); i++) {
-                sb.append(TAB).append(i + 1)
-                        .append(sponsor.getInteractions().get(i).getType())
-                        .append(" — ").append(sponsor.getInteractions().get(i).getNotes())
-                        .append("\n");
-            }
-        }
         return sb.toString();
     }
 
