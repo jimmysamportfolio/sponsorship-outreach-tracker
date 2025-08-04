@@ -76,9 +76,8 @@ public class LeadTrackerControlPanel extends JPanel {
     // EFFECTS: Prompts the user to select a filter option and criteria, then
     // filters the sponsor list
     private void handleFilter() {
-        String[] options = { "Name", "Industry", "Company", "Position" };
-        String filterType = (String) JOptionPane.showInputDialog(parent,
-                "Choose a filter option:",
+        String[] options = { "Name", "Industry", "Company", "Position"};
+        String filterType = (String) JOptionPane.showInputDialog(parent,"Choose a filter option:",
                 "Filter Sponsors",
                 JOptionPane.QUESTION_MESSAGE,
                 null,
@@ -87,23 +86,19 @@ public class LeadTrackerControlPanel extends JPanel {
         if (filterType == null) {
             return; // User canceled the dialog
         }
-        String filterCriteria = JOptionPane.showInputDialog(parent,
-                "Enter " + filterType + " to filter by:");
+        String filterCriteria = JOptionPane.showInputDialog(parent, "Enter " + filterType + " to filter by:");
         if (filterCriteria == null || filterCriteria.trim().isEmpty()) {
             JOptionPane.showMessageDialog(parent, "Filter criteria cannot be empty.");
             return;
         }
-
         // Get the master list from leadTracker without modifying it
         List<Sponsor> allSponsors = leadTracker.getSponsors();
         List<Sponsor> filteredSponsors = new ArrayList<>();
-
         for (Sponsor sponsor : allSponsors) {
             if (matchesFilter(sponsor, filterType, filterCriteria)) {
                 filteredSponsors.add(sponsor);
             }
         }
-
         // Pass the newly created filtered list to the display panel
         displayPanel.refreshSponsorList(filteredSponsors);
     }

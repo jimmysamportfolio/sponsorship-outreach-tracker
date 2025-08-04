@@ -1,12 +1,37 @@
 {
     "sponsors": [
         {
+            "notes": "jimmygsam@gmail.com",
+            "contact": "idsadsad",
+            "name": "Jimmy",
+            "company": "Berkshire Hathaway",
+            "industry": "Tech",
+            "id": 0,
+            "position": "Google",
+            "interactions": [
+                {
+                    "date": "",
+                    "notes": "",
+                    "isImportant": true,
+                    "id": 0,
+                    "type": "John"
+                },
+                {
+                    "date": "d",
+                    "notes": "d",
+                    "isImportant": true,
+                    "id": 1,
+                    "type": "d"
+                }
+            ]
+        },
+        {
             "notes": "d",
             "contact": "d",
-            "name": "John",
-            "company": "Grey",
+            "name": "d",
+            "company": "d",
             "industry": "d",
-            "id": 0,
+            "id": 1,
             "position": "d",
             "interactions": [{
                 "date": "d",
@@ -19,13 +44,13 @@
         {
             "notes": "d",
             "contact": "d",
-            "name": "d",
+            "name": "john",
             "company": "d",
-            "industry": "d",
-            "id": 1,
+            "industry": "Tech",
+            "id": 2,
             "position": "d",
             "interactions": []
         }
     ],
-    "name": "Jimmy's"
+    "name": "Jimmy's LeadTracker"
 }
