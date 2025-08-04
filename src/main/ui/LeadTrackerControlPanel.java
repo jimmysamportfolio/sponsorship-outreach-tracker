@@ -21,12 +21,10 @@ public class LeadTrackerControlPanel extends JPanel {
     private LeadTracker leadTracker;
     private JButton addSponsorButton;
     private JButton saveButton;
-    private JButton loadButton;
     private LeadTrackerDisplayPanel displayPanel;
     private JFrame parent;
 
     private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
 
     // EFFECTS: Constructs the control pannel with buttons and event handlers
     public LeadTrackerControlPanel(JFrame parent, LeadTracker leadTracker, LeadTrackerDisplayPanel displayPanel) {
@@ -34,7 +32,6 @@ public class LeadTrackerControlPanel extends JPanel {
         this.displayPanel = displayPanel;
         this.parent = parent;
         jsonWriter = new JsonWriter(JSON_DATA_LOCATION);
-        jsonReader = new JsonReader(JSON_DATA_LOCATION);
 
         initButtons();
         addButtonsToPanel();
@@ -46,7 +43,6 @@ public class LeadTrackerControlPanel extends JPanel {
     private void initButtons() {
         addSponsorButton = new JButton("Add Sponsor");
         saveButton = new JButton("Save");
-        loadButton = new JButton("Load");
     }
 
     // MODIFIES: this
@@ -54,7 +50,6 @@ public class LeadTrackerControlPanel extends JPanel {
     private void addButtonsToPanel() {
         add(addSponsorButton);
         add(saveButton);
-        add(loadButton);
     }
 
     // MODIFIES: this
@@ -62,7 +57,6 @@ public class LeadTrackerControlPanel extends JPanel {
     private void addEventListeners() {
         addSponsorButton.addActionListener(e -> handleAddSponsor());
         saveButton.addActionListener(e -> handleSaveApplication());
-        loadButton.addActionListener(e -> handleLoadApplication());
     }
 
     // MODIFIES: leadTracker
@@ -102,18 +96,6 @@ public class LeadTrackerControlPanel extends JPanel {
             JOptionPane.showMessageDialog(parent, "Succesfully saved application");
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(parent, "Unable to save to file");
-        }
-    }
-
-    // MODIFIES: leadTracker
-    // EFFECTS: Handles loading applications to file
-    private void handleLoadApplication() {
-        try {
-            leadTracker = jsonReader.read();
-            JOptionPane.showMessageDialog(parent, "Succesfully saved application");
-            displayPanel.refreshSponsorList();
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(parent, "An error occured while reading from file");
         }
     }
 
