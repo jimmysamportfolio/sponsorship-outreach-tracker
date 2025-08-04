@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -23,6 +24,7 @@ public class LeadTrackerControlPanel extends JPanel {
     private JButton saveButton;
     private LeadTrackerDisplayPanel displayPanel;
     private JFrame parent;
+    private JButton showIndustryChartButton;
 
     private JsonWriter jsonWriter;
 
@@ -43,6 +45,7 @@ public class LeadTrackerControlPanel extends JPanel {
     private void initButtons() {
         addSponsorButton = new JButton("Add Sponsor");
         saveButton = new JButton("Save");
+        showIndustryChartButton = new JButton("View industry chart");
     }
 
     // MODIFIES: this
@@ -50,6 +53,7 @@ public class LeadTrackerControlPanel extends JPanel {
     private void addButtonsToPanel() {
         add(addSponsorButton);
         add(saveButton);
+        add(showIndustryChartButton);
     }
 
     // MODIFIES: this
@@ -57,6 +61,17 @@ public class LeadTrackerControlPanel extends JPanel {
     private void addEventListeners() {
         addSponsorButton.addActionListener(e -> handleAddSponsor());
         saveButton.addActionListener(e -> handleSaveApplication());
+        showIndustryChartButton.addActionListener(e -> handleShowIndustryChart());
+    }
+
+    // EFFECTS: Displays a chart showing sponsor distribution by industry
+    private void handleShowIndustryChart() {
+        JDialog dialog = new JDialog(parent, "Industry Chart", true);
+        IndustryBarChartPanel chart = new IndustryBarChartPanel(leadTracker);
+        dialog.add(chart);
+        dialog.setSize(600, 400);
+        dialog.setLocationRelativeTo(parent);
+        dialog.setVisible(true);
     }
 
     // MODIFIES: leadTracker, displayPanel
