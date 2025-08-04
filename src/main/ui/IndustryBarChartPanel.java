@@ -10,8 +10,8 @@ import java.util.Map;
 
 // Represents a panel that displays a simple bar chart of sponsor count per industry
 public class IndustryBarChartPanel extends JPanel {
-    private static final int PADDING = 50;
-    private static final int GAP = 20; 
+    private static final int PADDING = 50; // pixels
+    private static final int GAP = 20;  // pixels
 
     private final Map<String, Integer> industryCounts;
 

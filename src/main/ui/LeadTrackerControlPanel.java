@@ -1,7 +1,6 @@
 package ui;
 
 import java.io.FileNotFoundException;
-import java.io.IOException;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -11,7 +10,6 @@ import javax.swing.JPanel;
 
 import model.LeadTracker;
 import model.Sponsor;
-import persistence.JsonReader;
 import persistence.JsonWriter;
 
 // Represents a panel with user controls
