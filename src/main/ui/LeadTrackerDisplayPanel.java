@@ -11,7 +11,7 @@ import model.Sponsor;
 public class LeadTrackerDisplayPanel extends JPanel {
     private JFrame parent;
 
-    // EFFECTS: Constructs the display pannel and initializes its layout 
+    // EFFECTS: Constructs the display pannel and initializes its layout
     public LeadTrackerDisplayPanel(JFrame parent, LeadTracker leadTracker) {
         this.parent = parent;
         setLayout(new BorderLayout());
@@ -39,6 +39,5 @@ public class LeadTrackerDisplayPanel extends JPanel {
         revalidate();
         repaint();
     }
-    
 
 }

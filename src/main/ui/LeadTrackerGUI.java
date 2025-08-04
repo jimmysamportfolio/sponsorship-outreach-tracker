@@ -31,12 +31,12 @@ public class LeadTrackerGUI extends JFrame {
         setUndecorated(false);
         pack();
 
-        jsonReader =  new JsonReader(JSON_DATA_LOCATION);
+        jsonReader = new JsonReader(JSON_DATA_LOCATION);
         startingPrompt();
 
         displayPanel = new LeadTrackerDisplayPanel(this, leadTracker);
         controlPanel = new LeadTrackerControlPanel(this, leadTracker, displayPanel);
-        add(controlPanel, BorderLayout.WEST); 
+        add(controlPanel, BorderLayout.WEST);
         add(new JScrollPane(displayPanel), BorderLayout.CENTER);
         setVisible(true);
     }

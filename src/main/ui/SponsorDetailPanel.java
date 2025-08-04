@@ -5,10 +5,8 @@ import model.Sponsor;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * Represents a dialog window that displays details about a sponsor
- * and their associated interactions.
- */
+//  Represents a dialog window that displays details about a sponsor
+//  and their associated interactions.
 public class SponsorDetailPanel extends JDialog {
     private Sponsor sponsor;
     private JTextArea sponsorDetails;

@@ -7,19 +7,15 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-/**
- * A panel for displaying and modifying a sponsor's interactions.
- */
+// Represents A panel for displaying and modifying a sponsor's interactions.
 public class InteractionPanel extends JPanel {
     private Sponsor sponsor;
     private JFrame parent;
 
-    /**
-     * REQUIRES: parent and sponsor are non-null
-     * MODIFIES: this
-     * EFFECTS: creates a panel displaying all of the sponsor’s interactions,
-     *          and allows adding or editing them
-     */
+    // REQUIRES: parent and sponsor are non-null
+    // MODIFIES: this
+    // EFFECTS: creates a panel displaying all of the sponsor’s interactions,
+    // and allows adding or editing them
     public InteractionPanel(JFrame parent, Sponsor sponsor) {
         this.parent = parent;
         this.sponsor = sponsor;
@@ -37,10 +33,9 @@ public class InteractionPanel extends JPanel {
         refreshInteractionDisplay(interactionContainer);
     }
 
-    /**
-     * MODIFIES: interactionContainer
-     * EFFECTS: populates the interaction container with all interactions from sponsor
-     */
+    // MODIFIES: interactionContainer
+    // EFFECTS: populates the interaction container with all interactions from
+    // sponsor
     private void refreshInteractionDisplay(JPanel interactionContainer) {
         interactionContainer.removeAll();
         List<Interaction> interactions = sponsor.getInteractions();
@@ -57,7 +52,6 @@ public class InteractionPanel extends JPanel {
         interactionContainer.repaint();
     }
 
-    
     // EFFECTS: creates and returns a visual row for displaying an interaction
     private JPanel buildInteractionRow(Interaction i) {
         JPanel row = new JPanel(new BorderLayout());
@@ -81,10 +75,9 @@ public class InteractionPanel extends JPanel {
         return row;
     }
 
-    
     // MODIFIES: sponsor, interactionContainer
     // EFFECTS: prompts user to enter new interaction info and adds it to sponsor;
-    //          updates the interaction panel
+    // updates the interaction panel
     private void handleAddInteraction(JPanel interactionContainer) {
         int id = sponsor.getInteractions().size();
         String type = JOptionPane.showInputDialog(parent, "Enter interaction type:");
@@ -105,10 +98,9 @@ public class InteractionPanel extends JPanel {
         refreshInteractionDisplay(interactionContainer);
     }
 
-    /**
-     * MODIFIES: interaction
-     * EFFECTS: prompts user to update notes for the given interaction and refreshes display
-     */
+    // MODIFIES: interaction
+    // EFFECTS: prompts user to update notes for the given interaction and refreshes
+    // display
     private void handleEditInteractionNotes(Interaction interaction) {
         String newNotes = JOptionPane.showInputDialog(parent, "Edit notes:", interaction.getNotes());
         if (newNotes != null) {
@@ -118,9 +110,7 @@ public class InteractionPanel extends JPanel {
         }
     }
 
-    /**
-     * EFFECTS: returns true if string is null or empty after trimming
-     */
+    // EFFECTS: returns true if string is null or empty after trimming
     private boolean isNullOrEmpty(String s) {
         return s == null || s.trim().isEmpty();
     }

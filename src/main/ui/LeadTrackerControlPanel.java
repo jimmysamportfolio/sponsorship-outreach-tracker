@@ -76,8 +76,8 @@ public class LeadTrackerControlPanel extends JPanel {
     // EFFECTS: Prompts the user to select a filter option and criteria, then
     // filters the sponsor list
     private void handleFilter() {
-        String[] options = { "Name", "Industry", "Company", "Position"};
-        String filterType = (String) JOptionPane.showInputDialog(parent,"Choose a filter option:",
+        String[] options = { "Name", "Industry", "Company", "Position" };
+        String filterType = (String) JOptionPane.showInputDialog(parent, "Choose a filter option:",
                 "Filter Sponsors",
                 JOptionPane.QUESTION_MESSAGE,
                 null,
@@ -103,7 +103,8 @@ public class LeadTrackerControlPanel extends JPanel {
         displayPanel.refreshSponsorList(filteredSponsors);
     }
 
-    // EFFECTS: Checks if a sponsor matches the given filter type and criteria
+    // EFFECTS: returns true if a sponsor matches the given filter type and criteria
+    // otherwise false
     private boolean matchesFilter(Sponsor sponsor, String filterType, String criteria) {
         String criteriaLowerCase = criteria.toLowerCase();
         switch (filterType) {
