@@ -52,3 +52,9 @@ I am currently seeking event and club sponsorships and having a hard time tracki
 - You can locate my visual component by clicking View Industry Chart in the control panel to the left
 - You can save the state of my application by clicking Save in the control panel to the left
 - You can reload the state of my application by clicking Load from file as prompted when you startup the application. 
+
+**Phase 4: Task 3**
+
+At the start of this course, I had little idea of what good programming design really entailed. I knew how to make small applications and, after lots of debugging and problem-solving, they eventually worked. It worked in the meantime but this approach was not scalable, nor was it efficient. This was very clearly reflected in my commit history since I had to simplify and improve my design heavily at the beginning weeks of creating this project. Nevertheless, I perservered and completed this fully functioning lead tracker application, and I feel much more confident to make bigger and even better applications using the techniques I have learned in this course. 
+
+Despite all of this, there are still 2 refactoring changes I would make to further improve the readability of my code. First, I would refactor all of the UI panels to extend a super class with built-in setup methods to reduce code repitition. This would also serve to improve "cohesiveness" in the sense that all of the designs would function the same and look the same at a high level. Second, I would improve cohesion by creating an observer class that improves communication between the UI and model. With these changes, I believe my code would become more scalable, and easier to understand from an outside perspective.
