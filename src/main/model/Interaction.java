@@ -30,7 +30,8 @@ public class Interaction implements Writable {
     }
 
     public void setNotes(String notes) {
-        EventLog.getInstance().logEvent(new Event("Edited Interaction notes with ID:" + this.id + "\n From: " + this.notes + " to " + notes));
+        EventLog.getInstance().logEvent(new Event("Edited Interaction notes with ID:" + this.id
+                + "\n From: " + this.notes + " to " + notes));
         this.notes = notes;
     }
 
@@ -55,10 +56,9 @@ public class Interaction implements Writable {
     }
 
     // effects: displays detailed information about an interaction
-    @Override 
+    @Override
     public String toString() {
-        return
-                "Interaction Id: " + getId() + "\n"
+        return "Interaction Id: " + getId() + "\n"
                 + "Type: " + getType() + "\n"
                 + "Notes: " + getNotes() + "\n"
                 + "Date: " + getDate() + "\n"
@@ -78,4 +78,3 @@ public class Interaction implements Writable {
     }
 
 }
-
