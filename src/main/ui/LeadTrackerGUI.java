@@ -2,8 +2,13 @@ package ui;
 
 import java.awt.BorderLayout;
 
+import model.Event;
+import model.EventLog;
 import model.LeadTracker;
 import persistence.JsonReader;
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -30,15 +35,28 @@ public class LeadTrackerGUI extends JFrame {
         setLayout(new BorderLayout());
         setUndecorated(false);
         pack();
-
         jsonReader = new JsonReader(JSON_DATA_LOCATION);
         startingPrompt();
-
         displayPanel = new LeadTrackerDisplayPanel(this, leadTracker);
         controlPanel = new LeadTrackerControlPanel(this, leadTracker, displayPanel);
         add(controlPanel, BorderLayout.WEST);
         add(new JScrollPane(displayPanel), BorderLayout.CENTER);
         setVisible(true);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                logEventsToConsole();  
+                dispose();
+            }
+        });
+    }
+
+    private void logEventsToConsole() {
+        EventLog eventLog = EventLog.getInstance();
+        for (Event e : eventLog) {
+            System.out.println(e);
+        }
     }
 
     // MODIFIES: this
