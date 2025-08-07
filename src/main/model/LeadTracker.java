@@ -26,6 +26,7 @@ public class LeadTracker implements Writable {
     // effects: adds sponsors to this lead tracker
     public void addSponsor(Sponsor sponsor) {
         sponsors.add(sponsor);
+        EventLog.getInstance().logEvent(new Event("Added sponsor to lead tracker"));
     }
 
     // effects: returns an unmodifiable list of sponsors in the lead tracker 
@@ -36,6 +37,19 @@ public class LeadTracker implements Writable {
     // effects: returns the number of sponsors in this lead tracker
     public int getNumSponsors() {
         return sponsors.size();
+    }
+
+    // effects: Logs filtering sponsors
+    public void logFilteringSponsors(String typeAndCriteria) {
+        EventLog.getInstance().logEvent(new Event("Filtered sponsors by " + typeAndCriteria));
+    }
+
+    public void logResettingSponsorFilter() {
+        EventLog.getInstance().logEvent(new Event("Reset Sponsor Filter"));
+    }
+
+    public void logSavingToFile() {
+        
     }
 
     // effects: returns object with fields as a JSONObject 

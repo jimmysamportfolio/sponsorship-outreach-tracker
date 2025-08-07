@@ -41,6 +41,7 @@ public class Sponsor implements Writable {
     // effects: adds an interaction to the list of interactions with a sponsor
     public void addInteraction(Interaction interaction) {
         interactions.add(interaction);
+        EventLog.getInstance().logEvent(new Event("Add interaction to " + this.name));
     }
 
     public List<Interaction> getInteractions() {

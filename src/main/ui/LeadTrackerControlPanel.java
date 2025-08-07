@@ -92,15 +92,15 @@ public class LeadTrackerControlPanel extends JPanel {
             return;
         }
         // Get the master list from leadTracker without modifying it
-        List<Sponsor> allSponsors = leadTracker.getSponsors();
         List<Sponsor> filteredSponsors = new ArrayList<>();
-        for (Sponsor sponsor : allSponsors) {
+        for (Sponsor sponsor : leadTracker.getSponsors()) {
             if (matchesFilter(sponsor, filterType, filterCriteria)) {
                 filteredSponsors.add(sponsor);
             }
         }
         // Pass the newly created filtered list to the display panel
         displayPanel.refreshSponsorList(filteredSponsors);
+        leadTracker.logFilteringSponsors(filterType + ": " + filterCriteria);
     }
 
     // EFFECTS: returns true if a sponsor matches the given filter type and criteria
@@ -125,6 +125,7 @@ public class LeadTrackerControlPanel extends JPanel {
     // EFFECTS: Resets the display to show all sponsors
     private void handleResetFilter() {
         displayPanel.refreshSponsorList(leadTracker.getSponsors());
+        leadTracker.logResettingSponsorFilter();
     }
 
     // EFFECTS: Displays a chart showing sponsor distribution by industry

@@ -30,6 +30,7 @@ public class Interaction implements Writable {
     }
 
     public void setNotes(String notes) {
+        EventLog.getInstance().logEvent(new Event("Edited Interaction notes with ID:" + this.id + "\n From: " + this.notes + " to " + notes));
         this.notes = notes;
     }
 
